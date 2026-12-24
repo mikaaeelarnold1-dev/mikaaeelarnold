@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>VIP Lounge — Mikaaeel Arnold</title>
+<meta name="description" content="The VIP lounge of Mikaaeel Arnold: exclusive poems, posts and wallpapers for members.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--serif:'Cormorant Garamond','Cormorant',Garamond,Georgia,serif;--sans:'Jost',system-ui,-apple-system,sans-serif;--g:#f0cd72;--g2:#c9a24d;--gd:#8a6a1c;--ln:rgba(240,205,114,.4);padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#050403}
+body{margin:0;background:#050403;color:#f3ead6;font:500 18px/1.65 var(--serif);overflow-x:clip;min-height:100vh}
+a{color:inherit}
+h1,h2{font:500 clamp(32px,6vw,54px)/1.05 var(--serif);text-transform:uppercase;letter-spacing:.03em;margin:0 0 .5em}
+h3{font:600 20px/1.2 var(--serif);text-transform:uppercase;letter-spacing:.04em;margin:0 0 .5em}
+p{margin:0 0 14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+/* nav */
+nav{position:sticky;top:0;z-index:20;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#efe7de;color:#1b1214;border-bottom:1px solid rgba(27,18,20,.18)}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:#1b1214}
+.brand b{font:500 21px var(--serif);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.brand small{font:500 8.5px var(--sans);letter-spacing:.32em;margin-top:6px;text-transform:uppercase;color:var(--gd)}
+.burger{display:flex;flex-direction:column;gap:7px;background:none;border:0;padding:10px;cursor:pointer}
+.burger span{display:block;width:28px;height:1.5px;background:#1b1214}
+.links{display:none;position:absolute;top:70px;left:0;right:0;background:#efe7de;flex-direction:column;padding:6px 20px 18px;border-bottom:1px solid rgba(27,18,20,.18)}
+nav.open .links{display:flex}
+.links a,.links button{padding:14px 0;border:0;border-bottom:1px solid rgba(27,18,20,.12);background:none;color:#1b1214;font:500 19px var(--serif);text-decoration:none;text-align:left;cursor:pointer}
+.links a.on{color:var(--gd)}
+@media(min-width:900px){.burger{display:none}.links{display:flex;position:static;flex-direction:row;background:none;padding:0;border:0;gap:30px;align-items:center}.links a,.links button{border:0;padding:0}.links a.on{border-bottom:1px solid var(--gd);padding-bottom:4px}}
+.mainsite{font-style:italic}
+/* buttons, cards */
+.lab{display:block;font:400 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--g2);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--g);background:rgba(40,30,8,.85);color:#fff6dc;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:14px 26px;margin:6px 8px 6px 0;text-decoration:none;cursor:pointer;box-shadow:0 0 6px rgba(240,205,114,.9),0 0 18px rgba(240,205,114,.5),inset 0 0 10px rgba(240,205,114,.22);text-shadow:0 0 8px rgba(240,205,114,.8)}
+.btn.b2{background:transparent}
+.btn:hover{background:var(--g);color:#1a1205;text-shadow:none}
+.hb{display:flex;flex-wrap:wrap;gap:6px}
+.card{background:#0a0804;border:1.5px solid var(--g);border-radius:2px;padding:24px 20px;margin-bottom:28px;box-shadow:0 0 6px rgba(240,205,114,.8),0 0 18px rgba(240,205,114,.4),inset 0 0 10px rgba(240,205,114,.1),0 30px 50px -8px rgba(0,0,0,.95),0 14px 22px rgba(0,0,0,.7)}
+.verse{font:italic 500 19px/1.75 var(--serif)}
+/* sections (same rhythm as the main site) */
+.s{padding:clamp(48px,8vw,90px) max(20px,calc((100% - 1100px)/2));position:relative;overflow:hidden;border-bottom:1px solid rgba(240,205,114,.3)}
+.sect-t{display:flex;align-items:center;justify-content:center;gap:18px;font:400 clamp(16px,2.6vw,22px) var(--serif);letter-spacing:.22em;text-transform:uppercase;margin-bottom:26px}
+.sect-t i{flex:1;max-width:240px;height:1px;background:rgba(240,205,114,.7)}
+/* hero */
+#vhero{min-height:min(calc(100svh - 70px),660px);padding:0;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(5,4,3,0) 45%,rgba(5,4,3,.55) 72%,rgba(5,4,3,.92) 100%),url(vip-hero.jpg) 18% center/cover no-repeat,#050403}
+@media(min-width:760px){#vhero{min-height:min(calc(100svh - 70px),860px);background:linear-gradient(90deg,#050403 0%,rgba(5,4,3,0) 16%,rgba(5,4,3,0) 84%,#050403 100%),linear-gradient(180deg,rgba(5,4,3,0) 64%,rgba(5,4,3,.9) 100%),url(vip-hero.jpg) center top/auto 100% no-repeat,#050403}.hx2 .sub{max-width:780px}}
+.hx2{padding:0 max(20px,calc((100% - 1100px)/2)) 40px;max-width:100%}
+.hx2 .sub{font:italic 500 clamp(20px,3vw,28px)/1.35 var(--serif);max-width:560px;margin:0 0 18px;text-shadow:0 2px 12px #000}
+.hx2 h2{font-size:clamp(28px,5vw,46px);margin:0 0 6px;text-shadow:0 2px 12px #000}
+/* wallpaper of the month (like My Books) */
+#vwotm{background:linear-gradient(180deg,#050403,#0d0a05 60%,#050403)}
+.wk{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
+@media(min-width:820px){.wk{grid-template-columns:.9fr 1.1fr}}
+.wk h2 em,.hx2 em,#vjoin h2 em{color:var(--g);font-style:italic}
+.wallwrap{display:flex;justify-content:center}
+.wallwrap img{width:min(100%,270px);display:block;border:1px solid rgba(240,205,114,.5);box-shadow:12px 16px 30px rgba(0,0,0,.85),0 0 22px rgba(240,205,114,.25);-webkit-box-reflect:below 2px linear-gradient(transparent 76%,rgba(255,255,255,.18));cursor:zoom-in}
+/* poem of the week (like the main site) */
+#vpotw{text-align:center;background:#070504}
+.pw{max-width:720px;margin:0 auto;position:relative;z-index:2}
+.pw .verse{font-size:clamp(21px,3.4vw,27px);margin-bottom:24px}
+/* feeds banner (like the poetry banner) */
+#vbanner{background:linear-gradient(90deg,#050403 0%,rgba(5,4,3,.9) 36%,rgba(5,4,3,.25) 74%,rgba(5,4,3,0) 100%),url(vip-throne.jpg) right center/auto 100% no-repeat,#050403}
+@media(max-width:700px){#vbanner{background:linear-gradient(180deg,rgba(5,4,3,.55),rgba(5,4,3,.9)),url(vip-throne.jpg) 85% center/cover no-repeat,#050403}}
+#vbanner h2{font:italic 500 clamp(38px,7vw,66px)/1.05 var(--serif);text-transform:none;margin:0 0 10px}
+.bx{max-width:520px}
+/* perks (like What I write) */
+#vperks{padding:0;background:#fbf7ee;color:#1b1608}
+.band{background:#2a2108;text-align:center;padding:26px 20px;color:var(--g)}
+.band h2{margin:0}
+.wgrid{display:grid;grid-template-columns:1fr;max-width:1100px;margin:0 auto}
+@media(min-width:820px){.wgrid{grid-template-columns:repeat(3,1fr)}.wp{border-left:1px solid rgba(27,22,8,.25)}.wp:first-child{border-left:0}}
+.wp{padding:34px 26px;border-bottom:1px solid rgba(27,22,8,.25);text-align:left}
+.wp b{font:500 22px var(--serif);display:block;color:var(--gd)}
+/* join */
+#vjoin{background:#0a0804;text-align:center}
+.vprice{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 12px;font:400 12px var(--sans);letter-spacing:.24em;white-space:nowrap}
+.vprice b{font:500 clamp(76px,16vw,120px)/1 var(--serif);letter-spacing:0;color:#fff6dc;text-shadow:0 0 10px var(--g),0 0 30px rgba(240,205,114,.6)}
+.vlist{list-style:none;padding:0;margin:14px auto 22px;max-width:520px;text-align:left;font:500 19px/1.9 var(--serif)}
+.steps{max-width:520px;margin:0 auto 20px;padding-left:22px;text-align:left;font:500 18px/1.7 var(--serif)}
+#gate{max-width:520px;margin:24px auto;text-align:center}
+#vjoin .hb{justify-content:center}
+/* unsubscribe */
+#vunsub{background:#070504}
+#vunsub .card{max-width:640px;margin:0 auto}
+.vtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.vtabs.c{justify-content:center}
+.vtabs button{background:transparent;border:1px solid var(--ln);color:inherit;font:400 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;cursor:pointer}
+.vtabs button.on{border-color:var(--g);color:#fff6dc;box-shadow:0 0 8px rgba(240,205,114,.7)}
+/* pages */
+.pg{display:none}.pg.on{display:block}
+.inner{max-width:900px;margin:0 auto;padding:46px 20px 70px}
+#pFeeds{background:radial-gradient(ellipse at 50% 0%,#2a200a 0%,#120d05 55%,#0a0804 100%)}
+#pContact{background:#1c1507;text-align:center;position:relative;overflow:hidden;min-height:60vh}
+#pContact .inner{position:relative;z-index:2}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.like,.cbtn,.tipb{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--ln);color:inherit;font:300 13px var(--sans);letter-spacing:.08em;padding:7px 14px;cursor:pointer;text-decoration:none}
+.like.on{color:var(--g);border-color:var(--g)}.like.on .ic{fill:currentColor}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cm{margin-top:14px;border-top:1px solid var(--ln);padding-top:10px}
+.cmt{padding:6px 10px;margin:6px 0;background:rgba(127,127,127,.16);font-size:16px}
+input,textarea{width:100%;background:transparent;color:inherit;border:1px solid var(--ln);padding:12px;margin:8px 0;font:300 14px var(--sans)}
+.cm button{padding:8px 18px;border:1px solid var(--g);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.pm{width:100%;display:block;margin:12px 0;border:1px solid rgba(240,205,114,.35);cursor:zoom-in}
+.wall{max-width:300px;margin-left:auto;margin-right:auto}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.av{width:40px;height:40px;border-radius:50%;background:#2a2108;color:var(--g);display:flex;align-items:center;justify-content:center;font:500 20px var(--serif)}
+.who b{display:block;font-size:16px}.who i{font:300 12px var(--sans);opacity:.7;font-style:normal}
+.soon{opacity:.75;font-style:italic}
+.center{text-align:center}
+.small{font-size:15px;opacity:.85}
+/* falling gold leaves */
+.pf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.lf{position:absolute;top:-34px;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyMCAyOCc+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScxJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjZmJlN2EzJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjOWE3NDIwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0nTTEwIDFDMTcgOCAxOSAxOCAxMCAyN0MxIDE4IDMgOCAxMCAxWicgZmlsbD0ndXJsKCNnKScvPjxwYXRoIGQ9J00xMCA0QzExIDExIDExIDE5IDEwIDI1JyBzdHJva2U9JyNmZmY2ZDgnIHN0cm9rZS1vcGFjaXR5PScuNScgZmlsbD0nbm9uZScvPjwvc3ZnPg==) center/contain no-repeat;animation:lfall linear infinite,lsway ease-in-out infinite alternate;filter:drop-shadow(0 0 3px rgba(240,205,114,.45))}
+@keyframes lfall{to{top:105%}}
+@keyframes lsway{from{transform:translateX(calc(var(--dx)*-1)) rotate(var(--r))}to{transform:translateX(var(--dx)) rotate(calc(var(--r) + 140deg))}}
+@media(prefers-reduced-motion:reduce){.pf{display:none}}
+/* footer */
+footer{background:#050403;padding:20px max(20px,calc((100% - 1100px)/2));border-top:1px solid rgba(240,205,114,.4)}
+.fx{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.fx small{color:#b9ad92;font:300 12px var(--serif)}
+.fc{text-align:center;font:400 12px var(--sans);letter-spacing:.3em;flex:1;min-width:230px}
+.fc b{color:var(--g);margin:0 10px;font-weight:400}
+.fc .fo{display:block;height:1px;background:rgba(240,205,114,.6);margin:12px auto 0;width:min(340px,70%)}
+.fr a{font:400 14px var(--serif);text-decoration:none;margin-left:14px}
+#lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+#lb img{max-width:100%;max-height:92vh}
+@media(min-width:760px){#vhero .hx2 .sub{max-width:820px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ih" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></symbol>
+<symbol id="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="ijar" viewBox="0 0 24 24"><path d="M7 3h10v3H7z"/><path d="M6 6h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><circle cx="12" cy="14" r="2.5"/></symbol>
+</defs></svg>
+
+<nav id="nav"><a class="brand" href="#home"><b>Mikaaeel Arnold</b><small>VIP lounge</small></a><button class="burger" type="button" aria-label="Menu"><span></span><span></span></button>
+<div class="links"><a href="#home" data-p="home">VIP Home</a><a href="#feeds" data-p="feeds">VIP Feeds</a><a href="#contact" data-p="contact">VIP Contact</a><a href="index.html" class="mainsite">&larr; Main site</a><button type="button" id="nout" hidden>Sign out</button></div></nav>
+
+<!-- ============ VIP HOME ============ -->
+<div class="pg on" id="pHome">
+ <section class="s" id="vhero"><h1 class="sr">VIP lounge · Mikaaeel Arnold</h1>
+  <div class="hx2">
+   <div class="nm"><p class="sub">Exclusive poems, posts and wallpapers, made for members. <b>$5 per month.</b></p>
+    <div class="hb"><a class="btn vjoin" href="checkout.html?add=vip-monthly">JOIN VIP · $5 / MONTH</a><a class="btn b2" href="#join">SIGN IN &nbsp;→</a></div></div>
+   <div class="mb" hidden><h2 id="wel"></h2><p class="sub" id="exp"></p>
+    <div class="hb"><a class="btn b2" href="#feeds">ENTER THE VIP FEEDS &nbsp;→</a><a class="btn b2" href="#contact">VIP CONTACT</a></div></div>
+  </div></section>
+
+ <section class="s mb" id="vpotw" hidden><div class="pf" aria-hidden="true"></div><div class="pw"><span class="lab">VIP poem of the week</span><h2 id="pt"></h2><p class="verse" id="px"></p><div class="hb" style="justify-content:center"><a class="btn b2" href="https://paypal.me/MikaaeelArnold001" target="_blank" rel="noopener"><svg class="ic"><use href="#ijar"/></svg> TIP THE POET</a></div></div></section>
+
+ <section class="s mb" id="vwotm" hidden><div class="sect-t"><i></i><span>Wallpaper of the month</span><i></i></div>
+  <div class="wk"><div><h2>Made <em>just</em> for you</h2><p class="verse" id="wt"></p><a class="btn b2" id="wd" download="wallpaper-of-the-month.jpg">DOWNLOAD &nbsp;↓</a></div><div class="wallwrap"><img class="zm" id="wi" alt="Wallpaper of the month"></div></div></section>
+
+ <section class="s" id="vbanner"><div class="bx"><div class="sect-t" style="justify-content:flex-start"><span>VIP feeds</span><i style="max-width:70px"></i></div><h2>Poems you won&rsquo;t find anywhere else&hellip;</h2><p>Exclusive poems, VIP posts with pictures, and free wallpapers to download.</p><a class="btn b2" href="#feeds">OPEN THE VIP FEEDS &nbsp;→</a></div></section>
+
+ <section class="s nm" id="vperks"><div class="band"><h2>What members get</h2></div><div class="wgrid"><div class="wp"><b>01.</b><h3>Exclusive poems</h3><p>Poems written for members only, with likes, comments and a tip jar.</p></div><div class="wp"><b>02.</b><h3>VIP posts</h3><p>Blog-style posts with pictures, shared only inside the lounge.</p></div><div class="wp"><b>03.</b><h3>Wallpapers</h3><p>A Wallpaper of the Month and free wallpapers to download.</p></div></div></section>
+
+ <section class="s nm" id="vjoin"><div class="sect-t"><i></i><span>Join the VIP lounge</span><i></i></div>
+  <div class="vprice"><span>JOIN FOR</span><b>$5</b><span>PER MONTH</span></div><p class="small">Billed monthly. Cancel any time.</p>
+  <ul class="vlist"><li>✦ A private VIP Poem of the Week</li><li>✦ A Wallpaper of the Month made for members</li><li>✦ Exclusive poems and VIP posts</li><li>✦ Free wallpapers to download</li><li>✦ Like and comment on every VIP post, and tip the poet</li></ul>
+  <div class="hb"><a class="btn vjoin" href="checkout.html?add=vip-monthly">JOIN VIP · $5 / MONTH</a></div>
+  <div class="card" id="gate"><p class="soon">Checking your membership…</p></div>
+  <h3>How it works</h3>
+  <ol class="steps"><li>Tap <b>Join VIP</b>. It opens the checkout, where you pay $5 for your first month.</li><li>Sign in with Google, using the same email you paid with.</li><li>Tap <b>&ldquo;I have paid, activate me&rdquo;</b>. Your lounge opens within 24 hours.</li></ol></section>
+
+ <section class="s mb" id="vunsub" hidden><div class="sect-t"><i></i><span>Unsubscribe</span><i></i></div><article class="card"><h3>Leaving VIP?</h3><p>You can leave at any time. Cancel your monthly payment, then tap the button so I can close your membership. You keep access until the end of the month you paid for.</p><p><a id="mng" target="_blank" rel="noopener" hidden>Manage my payment</a></p><button type="button" class="btn b2" id="can">REQUEST CANCELLATION</button><p class="soon" id="cm"></p></article></section>
+</div>
+
+<!-- ============ VIP FEEDS ============ -->
+<div class="pg" id="pFeeds"><div class="inner">
+ <h1 class="center" style="font:500 clamp(32px,6vw,54px)/1.05 var(--serif);text-transform:uppercase">VIP feeds</h1>
+ <div id="feedsLock" class="card center"><p>The VIP feeds are for members. Join VIP to read exclusive poems and posts and to download wallpapers.</p><a class="btn" href="#join">BECOME A VIP</a></div>
+ <div id="feedsMain" hidden>
+  <div class="vtabs c"><button type="button" class="on" data-f="fp">Exclusive poems</button><button type="button" data-f="fo">Posts</button><button type="button" data-f="fw">Wallpapers</button></div>
+  <div id="fp"></div><div id="fo" hidden></div><div id="fw" hidden></div>
+ </div></div></div>
+
+<!-- ============ VIP CONTACT ============ -->
+<div class="pg" id="pContact"><div class="pf" aria-hidden="true"></div><div class="inner">
+ <h1 style="font:500 clamp(32px,6vw,54px)/1.05 var(--serif);text-transform:uppercase">VIP contact</h1>
+ <p>Questions about your membership, or just want to say hello? Reach me here:</p>
+ <div class="hb" style="justify-content:center"><a class="btn b2" href="mailto:mikaaeelarnold1@gmail.com">EMAIL ME</a></div>
+ <p>mikaaeelarnold1@gmail.com</p>
+ <div class="hb" style="justify-content:center"><a class="btn b2" href="https://instagram.com/mikaaeel_the_author" target="_blank" rel="noopener">INSTAGRAM</a><a class="btn b2" href="https://www.tiktok.com/@mikaaeelarnold" target="_blank" rel="noopener">TIKTOK</a><a class="btn b2" href="https://linktr.ee/Mikaaeel_Arnold" target="_blank" rel="noopener">LINKTREE</a></div>
+</div></div>
+
+<footer><div class="fx"><small>© 2026 Mikaaeel Arnold. All rights reserved.</small><div class="fc"><span>EXCLUSIVE</span><b>•</b><span>POETIC</span><b>•</b><span>YOURS</span><i class="fo"></i></div><div class="fr"><a href="index.html">Main site</a><a href="index.html#privacy">Privacy</a><a href="#contact">Contact</a></div></div></footer>
+<div id="lb" hidden><img alt=""></div>
+
+<script type="module">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/'/g,'\u2019');
+const ic=n=>'<svg class="ic"><use href="#'+n+'"/></svg>';
+const first=n=>(n||'').split(' ')[0]||'friend';
+// ---------- navigation (works without Firebase)
+const nav=$('#nav');$('.burger').onclick=()=>nav.classList.toggle('open');
+function route(){const h=(location.hash||'#home').slice(1),id=({home:'pHome',join:'pHome',feeds:'pFeeds',contact:'pContact'})[h]||'pHome';
+ $$('.pg').forEach(p=>p.classList.toggle('on',p.id===id));$$('.links a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===(h==='join'?'home':h)));nav.classList.remove('open');
+ if(h==='join'){const j=$('#vjoin');if(j&&!j.hidden)j.scrollIntoView();}else window.scrollTo(0,0);}
+addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const i=e.target.closest('img.zm');if(i){$('#lb img').src=i.src;$('#lb').hidden=false;}else if(e.target.closest('#lb'))$('#lb').hidden=true;});
+$$('#feedsMain .vtabs button').forEach(b=>b.onclick=()=>{$$('#feedsMain .vtabs button').forEach(x=>x.classList.toggle('on',x===b));['fp','fo','fw'].forEach(k=>$('#'+k).hidden=k!==b.dataset.f);});
+// ---------- falling gold leaves
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){$$('.pf').forEach(box=>{for(let i=0;i<14;i++){const s=document.createElement('span');s.className='lf';const sz=13+Math.random()*12;s.style.cssText='left:'+(i%2?Math.random()*9:91+Math.random()*8)+'%;width:'+sz+'px;height:'+(sz*1.4)+'px;animation-duration:'+(9+Math.random()*9)+'s,'+(3+Math.random()*3)+'s;animation-delay:-'+(Math.random()*14)+'s,-'+(Math.random()*5)+'s;--dx:'+(Math.random()*50-25)+'px;--r:'+(Math.random()*360)+'deg';box.appendChild(s);}});}
+// ---------- Firebase
+let C=null;try{C=await import('./config.js');}catch(e){}
+const VC=(C&&C.VIP)||{};
+const mail='mailto:mikaaeelarnold1@gmail.com?subject='+encodeURIComponent('I would like to join VIP ($5 per month)'),pay=VC.pay||'';
+$$('.vjoin').forEach(a=>{a.href='checkout.html?add=vip-monthly';});
+if(VC.manage){const m=$('#mng');m.href=VC.manage;m.hidden=false;}
+const gate=$('#gate');
+function setVip(on){$$('.nm').forEach(e=>e.hidden=on);$$('.mb').forEach(e=>e.hidden=!on);$('#feedsLock').hidden=on;$('#feedsMain').hidden=!on;}
+setVip(false);
+if(!C||!C.CFG||String(C.CFG.apiKey).startsWith('PASTE')){gate.innerHTML='<p class="soon">Member sign-in opens when the website is fully connected.</p>';}
+else{
+const [A,F,AU]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);
+const app=A.initializeApp(C.CFG),db=F.getFirestore(app),au=AU.getAuth(app);
+let LK={};try{LK=JSON.parse(localStorage.getItem('ma_vlk')||'{}');}catch(e){}
+const saveLK=()=>{try{localStorage.setItem('ma_vlk',JSON.stringify(LK));}catch(e){}};
+const get=async(c,o)=>{try{return (await F.getDocs(o?F.query(F.collection(db,c),F.orderBy(o,'desc')):F.collection(db,c))).docs.map(d=>({id:d.id,...d.data()}));}catch(e){return[];}};
+const date=t=>t&&t.toDate?t.toDate().toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
+const cmt=c=>'<div class="cmt">'+(c.isAuthor?'<b>\u2605 Mikaaeel Arnold:</b> ':'<b>'+esc(c.name||'Member')+':</b> ')+esc(c.text)+'</div>';
+function wireLike(b,col){const id=b.dataset.id,s=b.querySelector('span');let n=+s.textContent||0;b.classList.toggle('on',!!LK[col+id]);b.onclick=async()=>{const on=!LK[col+id];if(!on&&n<1)return;LK[col+id]=on;n+=on?1:-1;s.textContent=n;b.classList.toggle('on',on);saveLK();try{await F.updateDoc(F.doc(db,col,id),{likes:F.increment(on?1:-1)});}catch(e){}};}
+const goog=()=>AU.signInWithPopup(au,new AU.GoogleAuthProvider()).catch(e=>{const m=$('#gm');if(m)m.textContent='Sign-in did not work: '+e.message;});
+$('#nout').onclick=()=>AU.signOut(au);
+$('#can').onclick=async()=>{const m=$('#cm'),u=au.currentUser;if(!u)return;try{await F.setDoc(F.doc(db,'vipRequests',u.uid),{type:'cancel',email:u.email||'',name:u.displayName||'',created:F.serverTimestamp()});m.textContent='Your cancellation request was sent. You keep access until the end of your paid month.';}catch(e){m.textContent='Something went wrong. Please email me instead.';}};
+async function loadVip(u){
+ const nm=first(u.displayName)||'Member';
+ try{const p=await F.getDoc(F.doc(db,'vipContent','potw')),x=p.exists()?p.data():null;$('#vpotw').hidden=!x;if(x){$('#pt').textContent=x.title||'';$('#px').innerHTML=esc(x.text).replace(/\n/g,'<br>');}}catch(e){$('#vpotw').hidden=true;}
+ try{const w=await F.getDoc(F.doc(db,'vipContent','wotm')),x=w.exists()?w.data():null;$('#vwotm').hidden=!x;if(x){$('#wt').textContent=x.title||'';$('#wi').src=x.image;$('#wd').href=x.image;}}catch(e){$('#vwotm').hidden=true;}
+ const [vp,vo,vw,cm]=await Promise.all([get('vipPoems','created'),get('vipPosts','created'),get('vipWalls','created'),get('vipComments','created')]);
+ const draw=(col,items,box,head,body,extra)=>{box.innerHTML=items.length?items.map(p=>{const pid=col+'-'+p.id,cs=cm.filter(c=>c.postId===pid).reverse();return '<article class="card">'+head(p)+body(p)+'<div class="act"><button class="like" data-id="'+p.id+'">'+ic('ih')+'<span>'+(p.likes||0)+'</span></button><button class="cbtn" data-pid="'+pid+'">'+ic('ic')+'<span>'+cs.length+'</span></button>'+extra(p)+'</div><div class="cm" hidden><div class="cl">'+cs.map(cmt).join('')+'</div><input class="ct" placeholder="Write a comment\u2026" maxlength="300"><button type="button" class="cg">POST</button></div></article>';}).join(''):'<p class="soon center">Nothing here yet. New VIP posts will appear here.</p>';
+  box.querySelectorAll('.like').forEach(b=>wireLike(b,col));
+  box.querySelectorAll('.cbtn').forEach(b=>{const a=b.closest('article'),pn=a.querySelector('.cm'),pid=b.dataset.pid;b.onclick=()=>{pn.hidden=!pn.hidden;};a.querySelector('.cg').onclick=async()=>{const t=a.querySelector('.ct').value.trim();if(!t)return;try{await F.addDoc(F.collection(db,'vipComments'),{postId:pid,name:nm,text:t.slice(0,300),isAuthor:false,uid:u.uid,created:F.serverTimestamp()});a.querySelector('.cl').insertAdjacentHTML('beforeend',cmt({name:nm,text:t}));a.querySelector('.ct').value='';const s=b.querySelector('span');s.textContent=+s.textContent+1;}catch(e){alert('Could not post your comment. Please try again.');}};});};
+ const none=()=>'';
+ draw('vipPoems',vp,$('#fp'),p=>'<h3>'+esc(p.title)+'</h3>',p=>'<p class="verse">'+esc(p.text).replace(/\n/g,'<br>')+'</p>',p=>'<a class="tipb" href="https://paypal.me/MikaaeelArnold001" target="_blank" rel="noopener">'+ic('ijar')+'Tip</a>');
+ draw('vipPosts',vo,$('#fo'),p=>'<div class="ph"><div class="av">M</div><div class="who"><b>Mikaaeel Arnold</b><i>'+date(p.created)+'</i></div></div>',p=>(p.text?'<p>'+esc(p.text).replace(/\n/g,'<br>')+'</p>':'')+(p.images||[]).map(u=>'<img class="pm zm" src="'+u+'" alt="Post picture">').join(''),none);
+ draw('vipWalls',vw,$('#fw'),p=>'<h3>'+esc(p.title)+'</h3>',p=>'<img class="pm wall zm" src="'+p.image+'" alt="'+esc(p.title)+'">',p=>'<a class="btn b2" download="'+esc(p.title).replace(/[^a-z0-9]+/gi,'-')+'.jpg" href="'+p.image+'">DOWNLOAD</a>');
+}
+AU.onAuthStateChanged(au,async u=>{
+ $('#nout').hidden=!u;
+ if(!u){setVip(false);gate.innerHTML='<p>Already a member? Sign in with the Google account you used to join.</p><button type="button" class="btn" id="si">SIGN IN WITH GOOGLE</button><p class="soon" id="gm"></p>';$('#si').onclick=goog;return;}
+ let d=null;try{const s=await F.getDoc(F.doc(db,'vips',u.uid));d=s.exists()?s.data():null;}catch(e){}
+ const ok=d&&d.active&&d.expires&&d.expires.toDate()>new Date();
+ if(!ok){setVip(false);let sent=false;try{const r=await F.getDoc(F.doc(db,'vipRequests',u.uid));sent=r.exists()&&r.data().type==='join';}catch(e){}
+  gate.innerHTML='<p>Signed in as <b>'+esc(u.email)+'</b>.</p><p>'+(d&&d.expires?'Your VIP membership has ended.':'Your VIP membership is not active yet.')+' VIP is <b>$5 per month</b>.</p><div class="hb"><a class="btn" href="checkout.html?add=vip-monthly">JOIN VIP \u00b7 $5 / MONTH</a><button type="button" class="btn b2" id="act">I HAVE PAID \u2014 ACTIVATE ME</button></div><p class="soon" id="gm">'+(sent?'Your request was received. I will activate your membership within 24 hours.':'')+'</p>';
+  $('#act').onclick=async()=>{try{await F.setDoc(F.doc(db,'vipRequests',u.uid),{type:'join',email:u.email||'',name:u.displayName||'',created:F.serverTimestamp()});$('#gm').textContent='Thank you! I will activate your membership within 24 hours.';}catch(e){$('#gm').textContent='Something went wrong. Please try again.';}};
+  return;}
+ setVip(true);
+ $('#wel').textContent='Welcome, '+first(u.displayName)+'.';
+ $('#exp').textContent='You are a VIP. Your membership is active until '+d.expires.toDate().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+'.';
+ loadVip(u);
+});
+}
+</script>
+</body>
+</html>

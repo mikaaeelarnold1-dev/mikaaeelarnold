@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>Admin — Mikaaeel Arnold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,-apple-system,sans-serif;--neon:#ff2d55;--cream:#efe7de;--ink:#1b1214;--ln:rgba(239,231,222,.18);--ln2:rgba(239,231,222,.35);--panel:#0f090b;--gold:#f0cd72;color-scheme:dark;padding-top:env(safe-area-inset-top,0)}
+*{box-sizing:border-box}
+html{background:#050304}
+body{margin:0;background:radial-gradient(ellipse at 70% -10%,#2a1218 0%,#0f0809 45%,#050304 100%) fixed;color:var(--cream);font:400 15.5px/1.55 var(--sans);overflow-x:clip;min-height:100vh}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:.02em}
+h2{font-size:24px;margin:26px 0 12px;text-transform:uppercase;letter-spacing:.05em}
+h2:first-child{margin-top:0}
+p{margin:0 0 12px}.lead{color:rgba(239,231,222,.75)}.soft{opacity:.65}
+a{color:inherit}
+/* login */
+.loginwrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lcard{width:100%;max-width:420px;background:var(--panel);border:1.5px solid #fff;padding:36px 28px;text-align:center;box-shadow:0 0 6px #fff,0 0 20px rgba(255,255,255,.4),0 30px 50px -8px #000}
+.lcard h1{font-size:34px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.lcard .sub{font:500 10px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#ff7d95;margin-bottom:26px}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:40;height:68px;background:var(--cream);color:var(--ink);display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid rgba(27,18,20,.18)}
+.burger{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:8px;cursor:pointer}
+.burger span{display:block;width:24px;height:1.6px;background:var(--ink)}
+.brand{display:flex;flex-direction:column;line-height:1;margin-right:auto}
+.brand b{font:600 19px var(--serif);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.brand small{font:500 8.5px var(--sans);letter-spacing:.3em;margin-top:5px;text-transform:uppercase;color:#8a1c2d}
+.pt{display:none;font:600 22px var(--serif);letter-spacing:.04em;margin-right:auto;padding-left:18px;border-left:1px solid rgba(27,18,20,.25)}
+.tgl{display:flex;align-items:center;gap:8px;font:500 12px var(--sans);letter-spacing:.04em;cursor:pointer;color:var(--ink);white-space:nowrap}
+.tgl input{width:34px;height:20px;appearance:none;-webkit-appearance:none;background:#cfc5ba;border-radius:20px;position:relative;cursor:pointer;transition:.2s;margin:0;padding:0;border:0}
+.tgl input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tgl input:checked{background:#8a1c2d}.tgl input:checked::after{left:16px}
+.tgl input[type=checkbox]{width:34px;height:20px;margin:0;flex:none}
+.tgl span.t2{display:none}
+@media(max-width:559px){.topbar{padding:0 12px;gap:6px}.brand b{font-size:15px;letter-spacing:.08em}.brand small{display:none}.tgl{font-size:11px;gap:6px}.tgl>span{max-width:74px;line-height:1.15;white-space:normal}}
+@media(min-width:560px){.tgl span.t2{display:inline}}
+/* shell */
+.shell{display:block}
+.side{position:fixed;top:68px;bottom:0;left:0;width:272px;z-index:35;background:#0b0708;border-right:1px solid var(--ln);overflow-y:auto;padding:14px 12px 24px;transform:translateX(-102%);transition:transform .25s}
+.side.open{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.7)}
+.scrim{position:fixed;inset:68px 0 0 0;background:rgba(0,0,0,.6);z-index:34}
+.ng{font:500 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(239,231,222,.5);padding:18px 12px 6px}
+.ng.vipg{color:var(--gold)}
+.tab{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:var(--cream);font:400 15px var(--sans);padding:10px 12px;border-radius:6px;cursor:pointer;border-left:2px solid transparent}
+.tab:hover{background:rgba(255,255,255,.05)}
+.tab.on{background:rgba(255,45,85,.12);border-left-color:var(--neon);color:#fff}
+.ng.vipg~.tab.on{}
+.ni{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.9}
+.sidefoot{margin-top:18px;border-top:1px solid var(--ln);padding-top:10px}
+.sidefoot a,.sidefoot button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:var(--cream);font:400 15px var(--sans);padding:10px 12px;border-radius:6px;cursor:pointer;text-decoration:none}
+.sidefoot a:hover,.sidefoot button:hover{background:rgba(255,255,255,.05)}
+.main{padding:24px 18px 80px;max-width:1100px;margin:0 auto}
+@media(min-width:960px){.burger{display:none}.pt{display:block}.side{transform:none;box-shadow:none}.scrim{display:none}.main{margin-left:272px;padding:34px 36px 80px;max-width:none}.main>*{max-width:900px}.main>.p{max-width:1000px}}
+/* toast */
+#toast{position:sticky;top:76px;z-index:30;margin:0 0 16px;font:500 14px var(--sans);min-height:0}
+#toast:not(:empty){background:#12090b;border:1px solid var(--neon);box-shadow:0 0 10px rgba(255,45,85,.5);padding:11px 14px}
+/* panels + forms */
+.p{animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel{background:var(--panel);border:1px solid var(--ln2);padding:20px;margin-bottom:20px;box-shadow:0 20px 40px -20px #000}
+.panel h2{margin-bottom:12px}
+.p>input,.p>textarea,.p>select,.p>label{max-width:640px}
+input,textarea,select{width:100%;background:#0a0607;color:var(--cream);border:1px solid var(--ln2);border-radius:0;padding:12px 13px;margin:6px 0;font:400 15px var(--sans);transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(255,45,85,.18)}
+textarea{min-height:130px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(239,231,222,.45)}
+input[type=file]{padding:10px;font-size:13.5px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0;accent-color:#ff2d55}
+label{display:block;font:400 13.5px var(--sans);color:rgba(239,231,222,.8);margin:10px 0 2px}
+button{font-family:var(--sans)}
+.go,#in{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:rgba(58,8,20,.9);color:#fff;border:1.5px solid var(--neon);padding:13px 24px;margin:12px 10px 8px 0;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 6px rgba(255,45,85,.9),0 0 18px rgba(255,45,85,.45),inset 0 0 10px rgba(255,45,85,.22);text-shadow:0 0 8px rgba(255,45,85,.8)}
+.go:hover,#in:hover{background:var(--neon)}
+#csv,#bak{background:transparent;color:var(--cream);border:1px solid var(--ln2);padding:11px 18px;margin:6px 10px 14px 0;font:400 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+#csv:hover,#bak:hover{border-color:var(--neon)}
+.cnt{font:600 64px/1 var(--serif);margin:0 0 4px}
+/* list rows */
+.r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:14px 14px;margin-bottom:8px;background:var(--panel);border:1px solid var(--ln);font-size:14.5px}
+.r>span{flex:1 1 240px;min-width:0;word-break:break-word}
+.r input{flex:1 1 100%;margin:2px 0}
+.r button{background:transparent;color:var(--cream);border:1px solid var(--ln2);padding:8px 14px;font:400 12px var(--sans);letter-spacing:.08em;cursor:pointer}
+.r button:hover{border-color:var(--neon);color:#fff}
+.r button[data-d],.r button[data-vc]{border-color:rgba(255,120,140,.45);color:#ff9aaa}
+.r button[data-va],.r button[data-ap],.r button[data-ks="paid"],.r button[data-vr],.r button[data-ca],.r button[data-rp]{background:rgba(255,45,85,.14);border-color:var(--neon)}
+#lck .r,#vrq .r{border-left:3px solid var(--neon)}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px}
+.kpi{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--panel);color:var(--cream);border:1px solid var(--ln2);padding:18px;cursor:pointer;transition:.18s;box-shadow:0 20px 40px -22px #000}
+.kpi:hover{border-color:var(--neon);box-shadow:0 0 12px rgba(255,45,85,.35),0 20px 40px -22px #000;transform:translateY(-2px)}
+.kpi.vip{border-color:rgba(240,205,114,.5)}.kpi.vip:hover{border-color:var(--gold);box-shadow:0 0 12px rgba(240,205,114,.35)}
+.kl{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(239,231,222,.65)}
+.kn{font:600 48px/1.05 var(--serif);color:#fff}.kpi.vip .kn{color:var(--gold)}
+.ks{font:400 13px var(--sans);color:rgba(239,231,222,.7)}.ks b{color:#fff;font-weight:600}
+.ph2{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ph2 h2{margin:0}
+.lnk{background:none;border:0;color:#ff7d95;font:500 13px var(--sans);cursor:pointer;text-decoration:underline}
+.chart{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;min-width:0}
+.bar i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,#ff2d55,#8a1c2d);min-height:3px;box-shadow:0 0 10px rgba(255,45,85,.45);transition:height .5s}
+.bar span{font:400 10.5px var(--sans);opacity:.6;margin-top:6px}
+.bar b{position:absolute;top:-2px;font:500 11px var(--sans);opacity:.0;transition:.15s;transform:translateY(-100%)}
+.bar:hover b{opacity:1}
+.qa{display:flex;flex-wrap:wrap;gap:10px}
+.qa button{background:transparent;border:1px solid var(--ln2);color:var(--cream);padding:11px 16px;font:400 13px var(--sans);letter-spacing:.06em;cursor:pointer}
+.qa button:hover{border-color:var(--neon);background:rgba(255,45,85,.1)}
+</style>
+</head>
+<body>
+<div id="login" class="loginwrap"><div class="lcard"><h1>Admin</h1><div class="sub">Mikaaeel Arnold</div><button id="in" type="button">Sign in with Google</button><p id="msg" style="margin-top:14px;color:#ff9aaa;font-size:14px"></p></div></div>
+<div id="app" class="shell" hidden>
+ <header class="topbar"><button class="burger" id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button><div class="brand"><b>Mikaaeel Arnold</b><small>Admin</small></div><div class="pt" id="ptitle">Dashboard</div>
+  <label class="tgl"><input type="checkbox" id="ntf" checked><span>Email subscribers<span class="t2"> when I publish</span></span></label></header>
+ <aside class="side" id="side" aria-label="Admin menu"><div class="ng">Overview</div><button class="tab" data-t="dash" data-title="Dashboard"><svg class="ni" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Dashboard</span></button><div class="ng">Website</div><button class="tab" data-t="books" data-title="Books"><svg class="ni" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg><span>Books</span></button><button class="tab" data-t="bundle" data-title="Bundle"><svg class="ni" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 13h18M12 8c-2-4-6-4-6-1s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1-6 1z"/></svg><span>Bundle</span></button><button class="tab" data-t="upcoming" data-title="Upcoming books"><svg class="ni" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Upcoming books</span></button><button class="tab" data-t="poems" data-title="Poems"><svg class="ni" viewBox="0 0 24 24"><path d="M20 4c-8 0-13 5-13 13l-3 3"/><path d="M20 4c0 6-4 10-10 10"/></svg><span>Poems</span></button><button class="tab" data-t="blog" data-title="Blog"><svg class="ni" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg><span>Blog</span></button><button class="tab" data-t="readings" data-title="Poem readings"><svg class="ni" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Poem readings</span></button><div class="ng">Community</div><button class="tab" data-t="comments" data-title="Comments"><svg class="ni" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Comments</span></button><button class="tab" data-t="reviews" data-title="Reviews"><svg class="ni" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Reviews</span></button><button class="tab" data-t="subs" data-title="Subscribers"><svg class="ni" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 5a3.5 3.5 0 0 1 0 7M21.5 20a6 6 0 0 0-3.5-5.4"/></svg><span>Subscribers</span></button><div class="ng">Sales</div><button class="tab" data-t="shop" data-title="Checkout orders"><svg class="ni" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Checkout orders</span></button><button class="tab" data-t="orders" data-title="Pre-orders"><svg class="ni" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Pre-orders</span></button><div class="ng vipg">VIP</div><button class="tab" data-t="vipm" data-title="VIP members"><svg class="ni" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><span>VIP members</span></button><button class="tab" data-t="vipc" data-title="VIP content"><svg class="ni" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span>VIP content</span></button><button class="tab" data-t="vipcm" data-title="VIP comments"><svg class="ni" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9h6M9 12h4"/></svg><span>VIP comments</span></button><div class="ng">Insights</div><button class="tab" data-t="stats" data-title="Visitors"><svg class="ni" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Visitors</span></button>
+  <div class="sidefoot"><a href="index.html" target="_blank" rel="noopener"><svg class="ni" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>View main site</span></a><a href="vip.html" target="_blank" rel="noopener"><svg class="ni" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><span>View VIP site</span></a><button id="out" type="button"><svg class="ni" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Sign out</span></button></div></aside>
+ <div class="scrim" id="scrim" hidden></div>
+ <main class="main"><div id="toast" role="status" aria-live="polite"></div>
+<section class="p" data-p="dash">
+<div class="kpis">
+ <button class="kpi" data-go="stats"><span class="kl">Total visits</span><span class="kn" id="k_vis">0</span><span class="ks">Today <b id="k_today">0</b> &middot; last 7 days <b id="k_7">0</b></span></button>
+ <button class="kpi" data-go="subs"><span class="kl">Subscribers</span><span class="kn" id="k_subs">0</span><span class="ks">Mailing list</span></button>
+ <button class="kpi vip" data-go="vipm"><span class="kl">VIP members</span><span class="kn" id="k_vmem">0</span><span class="ks"><b id="k_req">0</b> waiting to be activated</span></button>
+ <button class="kpi vip" data-go="vipcm"><span class="kl">VIP comments</span><span class="kn" id="k_vcm">0</span><span class="ks"><b id="k_vun">0</b> not replied to yet</span></button>
+ <button class="kpi" data-go="shop"><span class="kl">Checkout orders</span><span class="kn" id="k_ord">0</span><span class="ks">waiting to be paid or delivered</span></button>
+ <button class="kpi" data-go="reviews"><span class="kl">Reviews</span><span class="kn" id="k_rev">0</span><span class="ks">waiting for approval</span></button>
+</div>
+<div class="panel"><div class="ph2"><h2>Visits, last 14 days</h2><button class="lnk" data-go="stats">Full report</button></div><div class="chart" id="chart"><p class="soft">Loading&hellip;</p></div></div>
+<div class="panel"><h2>Quick actions</h2><div class="qa">
+ <button data-go="poems">Post a poem</button><button data-go="blog">Write a blog post</button><button data-go="vipc">Upload VIP content</button><button data-go="vipcm">Reply to VIP comments</button><button data-go="vipm">Activate a VIP member</button><button data-go="shop">See checkout orders</button>
+</div></div>
+</section>
+<section class="p" data-p="books" hidden><h2>Add a book</h2>
+<input id="bt" placeholder="Title"><input id="ba" placeholder="Author (default Mikaaeel Arnold)"><input id="bf" placeholder="Format (e.g. Ebook)"><input id="bg" placeholder="Genre"><input id="by" placeholder="Year published"><textarea id="bd" placeholder="Short description"></textarea><input id="bu" placeholder="Buy link (https://...)">
+<label>Cover image <input id="bc" type="file" accept="image/*"></label><button id="bk" class="go">Publish book</button><h2>Your books</h2><div id="lb"></div></section>
+
+<section class="p" data-p="bundle" hidden><h2>Bundle</h2>
+<input id="ut" placeholder="Bundle title"><input id="up" placeholder="Price e.g. $2.49"><textarea id="ud" placeholder="What is included (one per line)"></textarea><input id="uu" placeholder="Buy link (optional, https://...)"><label>Bundle pictures (up to 4) <input id="ui" type="file" accept="image/*" multiple></label><label><input type="checkbox" id="uc" style="width:auto"> Remove the current pictures</label><button id="ub" class="go">Save bundle</button></section>
+
+<section class="p" data-p="upcoming" hidden><h2>Upcoming book (pre-order)</h2>
+<input id="xt" placeholder="Title"><input id="xd" placeholder="Release date (e.g. 14 February 2027)"><input id="xp" placeholder="Pre-order price (optional, e.g. $4.99)"><textarea id="xe" placeholder="Short description"></textarea>
+<label>Cover image <input id="xc" type="file" accept="image/*"></label><button id="xk" class="go">Add upcoming book</button><h2>Your upcoming books</h2><div id="lx"></div></section>
+
+<section class="p" data-p="poems" hidden><h2>Post a poem</h2>
+<input id="pt" placeholder="Title"><input id="ps" placeholder="Subtitle (optional)"><input id="pn" placeholder="Content note (optional)"><textarea id="px" placeholder="Poem text (blank line between stanzas)"></textarea><button id="pb" class="go">Publish poem</button><h2>Your poems</h2><div id="lp"></div></section>
+
+<section class="p" data-p="blog" hidden><h2>New blog post</h2>
+<textarea id="gx" placeholder="Write your post"></textarea><label>Pictures (up to 4) <input id="gi" type="file" accept="image/*" multiple></label><input id="gv" placeholder="Video link (YouTube link, or a direct .mp4 link) - optional"><button id="gb" class="go">Publish post</button><h2>Your posts</h2><div id="lg"></div></section>
+
+<section class="p" data-p="comments" hidden><h2>All comments</h2><div id="lc"></div></section>
+
+<section class="p" data-p="orders" hidden><h2>Pre-orders and bundle orders</h2><p class="cnt" id="oc">0</p><div id="lo"></div></section>
+
+<section class="p" data-p="reviews" hidden><h2>Reader reviews</h2><p>Approve a review to show it on your home page.</p><div id="lv"></div></section>
+<section class="p" data-p="readings" hidden><h2>Poem readings</h2><p>Add a link to you reading a poem (YouTube, SoundCloud, or a direct .mp3 or .mp4 link). A Listen button then appears on that poem. Leave the link empty and save to remove it.</p><select id="rk"></select><input id="ru" placeholder="Link to the reading (https://...)"><button id="rs" class="go">Save reading</button><h2>Your readings</h2><div id="lr"></div></section>
+<section class="p" data-p="stats" hidden><h2>Visitors</h2><p class="cnt" id="vt">0</p><p>total visits</p><div id="lst"></div></section>
+<section class="p" data-p="vipm" hidden><h2>VIP requests</h2><p>When someone pays $5 and asks to be activated, they appear here. Check your payment, then tap Activate. Each activation gives 31 days.</p><div id="vrq"></div><h2>VIP members</h2><div id="vmb"></div></section>
+<section class="p" data-p="vipc" hidden><h2>VIP content</h2><label><input type="checkbox" id="ntv" style="width:auto"> Email VIP members when I publish</label>
+<h2>Poem of the week</h2><input id="vp_t" placeholder="Title"><textarea id="vp_x" placeholder="Poem"></textarea><button id="vp_go" class="go">Save poem of the week</button>
+<h2>Wallpaper of the month</h2><input id="vm_t" placeholder="Title"><label>Picture <input id="vm_f" type="file" accept="image/*"></label><button id="vm_go" class="go">Save wallpaper of the month</button>
+<h2>Exclusive poem</h2><input id="ve_t" placeholder="Title"><textarea id="ve_x" placeholder="Poem"></textarea><button id="ve_go" class="go">Publish exclusive poem</button><div id="vlp"></div>
+<h2>VIP post (with pictures)</h2><textarea id="vx_x" placeholder="Write a post"></textarea><label>Pictures (up to 4) <input id="vx_f" type="file" accept="image/*" multiple></label><button id="vx_go" class="go">Publish VIP post</button><div id="vlx"></div>
+<h2>Free wallpaper</h2><input id="vw_t" placeholder="Title"><label>Picture <input id="vw_f" type="file" accept="image/*"></label><button id="vw_go" class="go">Publish wallpaper</button><div id="vlw"></div>
+</section>
+<section class="p" data-p="vipcm" hidden><h2>VIP comments</h2><p class="lead">Reply to your VIP members here. Your reply shows in the VIP feeds with a star.</p><div id="vlc"></div></section>
+<section class="p" data-p="shop" hidden><h2>Checkout orders</h2><p>Orders from your checkout site. When a buyer has paid (check PayPal), tap Mark paid, send them their item, then tap Mark delivered. For VIP, also activate them under VIP members.</p><div id="lck"></div></section>
+<section class="p" data-p="subs" hidden><h2>Subscribers</h2><p class="cnt" id="cnt">0</p><button id="csv">Download list (CSV)</button><button id="bak">Download full backup</button><div id="ls"></div></section>
+ </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script type="module">
+import {CFG,ADMIN_EMAIL,SITE,EJS} from "./config.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,setDoc,getDocs,deleteDoc,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app=initializeApp(CFG),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],v=id=>$('#'+id).value.trim(),say=t=>{$('#toast').textContent=t;};
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PT=["True Darkness","A friend I never had","A journey set out towards\u2026","A touch of poison that became my obsession","The cheater that clings to me","Were we ever \u2026 close?","It hurts","Sorrow that always knocks on my door","Could I still be the same without you?","A rose free as a stolen soul","The last sunset that left bitter to my grace","Stay","Grief with a tyrannical smile","Shadow walker","What hope feels like in an empty void","A raindance of a broken soul"];
+$('#in').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('#msg').textContent=e.message);
+$('#out').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{const ok=!!u&&u.email===ADMIN_EMAIL;$('#login').hidden=ok;$('#app').hidden=!ok;if(u&&!ok){$('#msg').textContent='This Google account is not the site owner.';signOut(auth);}if(ok)load();});
+const side=$('#side'),scrim=$('#scrim');
+const closeNav=()=>{side.classList.remove('open');scrim.hidden=true;};
+function show(t){const b=$('.tab[data-t="'+t+'"]');$$('.p').forEach(p=>p.hidden=p.dataset.p!==t);$$('.tab').forEach(x=>x.classList.toggle('on',x===b));$("#ptitle").textContent=b?b.dataset.title:"";closeNav();window.scrollTo({top:0});}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);});
+$('#burger').onclick=()=>{const o=!side.classList.contains('open');side.classList.toggle('open',o);scrim.hidden=!o;};scrim.onclick=closeNav;
+show('dash');
+const all=async(c,o)=>(await getDocs(o?query(collection(db,c),orderBy(o,'desc')):collection(db,c))).docs.map(d=>({id:d.id,...d.data()}));
+const img=(f,w=320,q=.75)=>new Promise(r=>{if(!f)return r('');const im=new Image();im.onload=()=>{const h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);r(c.toDataURL('image/jpeg',q));};im.onerror=()=>r('');im.src=URL.createObjectURL(f);});
+async function notify(subject,message,hash){if(!$('#ntf').checked)return;try{const subs=await all('subscribers'),un=await all('unsubscribes').catch(()=>[]),out=new Set(un.map(u=>u.id+'|'+u.token));let n=0,sk=0;for(const s of subs){if(!s.token){s.token=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());try{await setDoc(doc(db,'subscribers',s.id),{token:s.token},{merge:true});}catch(e){}}if(out.has(s.id+'|'+s.token)){sk++;continue;}try{await emailjs.send(EJS.service,EJS.template,{to_name:s.name,to_email:s.email,subject,message,link:SITE+hash,unsub:SITE+'?u='+encodeURIComponent(s.email)+'&t='+s.token+'#unsubscribe'},{publicKey:EJS.key});n++;}catch(e){}}say('Saved. Emailed '+n+' of '+(subs.length-sk)+' subscribers'+(sk?' ('+sk+' unsubscribed skipped).':'.'));}catch(e){say('Saved, but emailing failed.');}}
+const run=async f=>{try{await f();}catch(e){say('Error: '+e.message);}};
+$('#bk').onclick=()=>run(async()=>{const t=v('bt');if(!t)return say('Add a title.');await addDoc(collection(db,'books'),{title:t,author:v('ba')||'Mikaaeel Arnold',format:v('bf'),genre:v('bg'),year:v('by'),desc:v('bd'),url:v('bu'),cover:await img($('#bc').files[0]),created:serverTimestamp()});say('Book added.');await notify('New book: '+t,'A new book is now available.','#books');load();});
+$('#xk').onclick=()=>run(async()=>{const t=v('xt');if(!t)return say('Add a title.');await addDoc(collection(db,'upcoming'),{title:t,release:v('xd'),price:v('xp'),desc:$('#xe').value.trim(),cover:await img($('#xc').files[0]),created:serverTimestamp()});say('Upcoming book added.');['xt','xd','xp','xe'].forEach(i=>$('#'+i).value='');await notify('Coming soon: '+t,'A new book is coming soon. You can pre-order it on my website.','#books');load();});
+$('#ub').onclick=()=>run(async()=>{const d={title:v('ut'),price:v('up'),desc:$('#ud').value.trim(),url:v('uu')},fs=[...$('#ui').files].slice(0,4);if(fs.length)d.images=await Promise.all(fs.map(f=>img(f,700)));else if($('#uc').checked)d.images=[];await setDoc(doc(db,'settings','bundle'),d,{merge:true});$('#ui').value='';say('Bundle saved.');await notify('Bundle: '+v('ut'),'The bundle has been updated.','#books');});
+$('#pb').onclick=()=>run(async()=>{const t=v('pt'),x=$('#px').value.trim();if(!t||!x)return say('Add a title and the poem.');await addDoc(collection(db,'poems'),{title:t,subtitle:v('ps'),note:v('pn'),text:x,likes:0,created:serverTimestamp()});say('Poem published.');['pt','ps','pn','px'].forEach(i=>$('#'+i).value='');await notify('New poem: '+t,'A new poem has been posted.','#poetry');load();});
+$('#gb').onclick=()=>run(async()=>{const x=$('#gx').value.trim(),fs=[...$('#gi').files].slice(0,4),vd=v('gv');if(!x&&!fs.length&&!vd)return say('Add some text, a picture or a video link.');const images=await Promise.all(fs.map(f=>img(f,700)));await addDoc(collection(db,'posts'),{text:x,images:images,video:vd,likes:0,created:serverTimestamp()});say('Post published.');$('#gx').value='';$('#gi').value='';$('#gv').value='';await notify('New blog post',(x||'A new post is up.').slice(0,200),'#blog');load();});
+async function load(){
+const [b,p,g,c,s,up,od,rv,un]=await Promise.all([all('books','created'),all('poems','created'),all('posts','created'),all('comments','created'),all('subscribers','created'),all('upcoming','created').catch(()=>[]),all('orders','created').catch(()=>[]),all('reviews','created').catch(()=>[]),all('unsubscribes').catch(()=>[])]);
+const row=(col,x,t)=>'<div class="r"><span>'+t+'</span><button data-d="'+col+'/'+x+'">Delete</button></div>';
+$('#lb').innerHTML=b.map(x=>row('books',x.id,esc(x.title))).join('');
+$('#lp').innerHTML=p.map(x=>row('poems',x.id,esc(x.title)+' · ♥ '+(x.likes||0))).join('');
+$('#lg').innerHTML=g.map(x=>'<div class="r"><span>'+esc(x.text.slice(0,120))+' · ♥ '+(x.likes||0)+'</span><button data-d="posts/'+x.id+'">Delete</button><input id="ac'+x.id+'" placeholder="Comment as the author"><button data-ca="'+x.id+'">Comment</button></div>').join('');
+const lab=id=>{id=id||'';if(id.startsWith('poem-')){const k=id.slice(5);if(/^p\d+$/.test(k))return 'Poem: '+(PT[+k.slice(1)-1]||k);const q=p.find(y=>y.id===k);return 'Poem: '+(q?q.title:k);}const q=g.find(y=>y.id===id);return 'Blog: '+(q?q.text.slice(0,30):id);};
+$('#lc').innerHTML=c.map(x=>'<div class="r"><span>'+esc(lab(x.postId)+' \u00b7 '+(x.isAuthor?'\u2605 You':x.name)+': '+x.text)+'</span><button data-d="comments/'+x.id+'">Delete</button>'+(x.isAuthor?'':'<input id="rp'+x.id+'" placeholder="Reply to '+esc(x.name)+'"><button data-rp="'+x.id+'" data-pid="'+esc(x.postId)+'">Reply</button>')+'</div>').join('');
+const out=new Set(un.map(u=>u.id+'|'+u.token)),act=s.filter(x=>!out.has(x.id+'|'+x.token));$('#cnt').textContent=act.length;$('#k_subs').textContent=act.length;$('#k_rev').textContent=rv.filter(x=>!x.approved).length;$('#lv').innerHTML=rv.map(x=>'<div class="r"><span>'+(x.approved?'✔ ':'⏳ ')+esc(x.name)+': '+esc(x.text)+'</span>'+(x.approved?'':'<button data-ap="'+x.id+'">Approve</button>')+'<button data-d="reviews/'+x.id+'">Delete</button></div>').join('');$('#lx').innerHTML=up.map(x=>row('upcoming',x.id,esc(x.title+(x.release?' · '+x.release:'')))).join('');$('#oc').textContent=od.length;$('#lo').innerHTML=od.map(x=>row('orders',x.id,esc((x.type==='bundle'?'Bundle':'Pre-order')+' · '+x.item+' · '+x.name+' · '+x.email+(x.message?' · '+x.message:'')))).join('');
+$('#ls').innerHTML=s.map(x=>row('subscribers',x.id,esc(x.name)+' · '+esc(x.email)+(out.has(x.id+'|'+x.token)?' · UNSUBSCRIBED':''))).join('');
+window._s=act;window._p=p;
+{const st=await all('settings').catch(()=>[]),rmap=((st.find(x=>x.id==='readings')||{}).map)||{};
+$('#rk').innerHTML=PT.map((t,i)=>'<option value="p'+(i+1)+'">'+esc(t)+'</option>').join('')+p.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+'</option>').join('');
+const ttl=k=>/^p\d+$/.test(k)?PT[+k.slice(1)-1]:((p.find(y=>y.id===k)||{}).title||k);
+$('#lr').innerHTML=Object.keys(rmap).filter(k=>rmap[k]).map(k=>'<div class="r"><span>'+esc(ttl(k))+' · '+esc(rmap[k])+'</span><button data-rr="'+esc(k)+'">Remove</button></div>').join('');}
+loadStats();loadVip();loadCk();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.d)run(async()=>{if(!confirm('Delete this?'))return;await deleteDoc(doc(db,...b.dataset.d.split('/')));load();});
+if(b.dataset.rr)run(async()=>{await setDoc(doc(db,'settings','readings'),{map:{[b.dataset.rr]:''}},{merge:true});load();});
+if(b.dataset.ks)run(async()=>{await setDoc(doc(db,'checkoutOrders',b.dataset.id),{status:b.dataset.ks},{merge:true});say('Order marked '+b.dataset.ks+'.');loadCk();});
+if(b.dataset.va)run(async()=>{await setDoc(doc(db,'vips',b.dataset.va),{email:b.dataset.e,name:b.dataset.n,active:true,expires:new Date(Date.now()+31*864e5),since:serverTimestamp()},{merge:true});await deleteDoc(doc(db,'vipRequests',b.dataset.va));say('Member activated for 31 days.');loadVip();});
+if(b.dataset.vx)run(async()=>{const cur=(window._vm||[]).find(y=>y.id===b.dataset.vx),base=Math.max(Date.now(),cur&&cur.expires?cur.expires.toDate().getTime():0);await setDoc(doc(db,'vips',b.dataset.vx),{active:true,expires:new Date(base+31*864e5)},{merge:true});say('Extended by 31 days.');loadVip();});
+if(b.dataset.vc)run(async()=>{await deleteDoc(doc(db,'vips',b.dataset.vc)).catch(()=>{});await deleteDoc(doc(db,'vipRequests',b.dataset.vc));say('Membership closed.');loadVip();});
+if(b.dataset.vr)run(async()=>{const i=$('#vr'+b.dataset.vr),t=i.value.trim();if(!t)return;await addDoc(collection(db,'vipComments'),{postId:b.dataset.pid,name:'Mikaaeel Arnold',text:t.slice(0,300),isAuthor:true,uid:'admin',created:serverTimestamp()});i.value='';say('Reply posted.');loadVip();});
+if(b.dataset.ap)run(async()=>{await setDoc(doc(db,'reviews',b.dataset.ap),{approved:true},{merge:true});say('Review approved.');load();});
+if(b.dataset.rp)run(async()=>{const i=$('#rp'+b.dataset.rp),t=i.value.trim();if(!t)return;await addDoc(collection(db,'comments'),{postId:b.dataset.pid,name:'Mikaaeel Arnold',text:t.slice(0,300),isAuthor:true,created:serverTimestamp()});say('Reply posted.');load();});
+if(b.dataset.ca)run(async()=>{const i=$('#ac'+b.dataset.ca),t=i.value.trim();if(!t)return;await addDoc(collection(db,'comments'),{postId:b.dataset.ca,name:'Mikaaeel Arnold',text:t.slice(0,300),isAuthor:true,created:serverTimestamp()});i.value='';say('Comment posted.');load();});});
+$('#bak').onclick=()=>run(async()=>{const out={};for(const c of ['subscribers','unsubscribes','poems','posts','books','upcoming','orders','comments','reviews','settings','stats']){out[c]=await all(c).catch(()=>[]);}const t=JSON.stringify(out,(k,v)=>v&&v.toDate?v.toDate().toISOString():v,2);const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));l.download='mikaaeel-backup-'+new Date().toISOString().slice(0,10)+'.json';l.click();say('Backup downloaded.');});
+$('#rs').onclick=()=>run(async()=>{const k=$('#rk').value,u=v('ru');if(!k)return say('Choose a poem.');await setDoc(doc(db,'settings','readings'),{map:{[k]:u}},{merge:true});$('#ru').value='';say(u?'Reading saved.':'Reading removed.');load();});
+function drawDash(days){const m={};days.forEach(x=>m[x.id]=x.visits||0);const arr=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);arr.push([d,m[d]||0]);}
+$('#k_vis').textContent=days.reduce((n,x)=>n+(x.visits||0),0);$('#k_today').textContent=arr[13][1];$('#k_7').textContent=arr.slice(7).reduce((n,a)=>n+a[1],0);
+const mx=Math.max(1,...arr.map(a=>a[1]));$('#chart').innerHTML=arr.map(a=>'<div class="bar" title="'+a[0]+': '+a[1]+' visits"><b>'+a[1]+'</b><i style="height:'+Math.round(a[1]/mx*100)+'%"></i><span>'+a[0].slice(8)+'</span></div>').join('');}
+async function loadStats(){try{const d=await all('stats');const days=d.filter(x=>/^\d{4}-/.test(x.id)).sort((x,y)=>x.id<y.id?1:-1);$('#vt').textContent=days.reduce((n,x)=>n+(x.visits||0),0);drawDash(days);const nm=k=>{k=k.slice(5);return /^p\d+$/.test(k)?PT[+k.slice(1)-1]:(((window._p||[]).find(y=>y.id===k)||{}).title||k);};const top=d.filter(x=>x.id.startsWith('poem-')).sort((x,y)=>(y.opens||0)-(x.opens||0)).slice(0,10);$('#lst').innerHTML='<h2>Last 14 days</h2>'+days.slice(0,14).map(x=>'<div class="r"><span>'+x.id+'</span><span>'+(x.visits||0)+' visits</span></div>').join('')+'<h2>Most read poems</h2>'+(top.map(x=>'<div class="r"><span>'+esc(nm(x.id))+'</span><span>'+(x.opens||0)+' reads</span></div>').join('')||'<p>No data yet.</p>');}catch(e){}}
+const wimg=async f=>{let d=await img(f,1080);if(d.length>900000)d=await img(f,860,.6);return d;};
+async function notifyVip(subject,message){if(!$('#ntv').checked)return;try{const ms=await all('vips'),now=Date.now();let n=0;for(const m of ms){if(!m.active||!m.expires||m.expires.toDate().getTime()<now)continue;try{await emailjs.send(EJS.service,EJS.template,{to_name:m.name||'friend',to_email:m.email,subject,message,link:SITE+'#members',unsub:SITE+'#members'},{publicKey:EJS.key});n++;}catch(e){}}say('Saved. Emailed '+n+' VIP members.');}catch(e){say('Saved, but emailing VIP members failed.');}}
+$('#vp_go').onclick=()=>run(async()=>{const t=v('vp_t'),x=$('#vp_x').value.trim();if(!t||!x)return say('Add a title and the poem.');await setDoc(doc(db,'vipContent','potw'),{title:t,text:x,created:serverTimestamp()});say('VIP poem of the week saved.');['vp_t','vp_x'].forEach(i=>$('#'+i).value='');await notifyVip('VIP poem of the week: '+t,'A new VIP poem of the week is waiting in the VIP lounge.');loadVip();});
+$('#vm_go').onclick=()=>run(async()=>{const t=v('vm_t'),f=$('#vm_f').files[0];if(!f)return say('Choose a picture.');await setDoc(doc(db,'vipContent','wotm'),{title:t||'Wallpaper of the month',image:await wimg(f),created:serverTimestamp()});say('VIP wallpaper of the month saved.');$('#vm_t').value='';$('#vm_f').value='';await notifyVip('VIP wallpaper of the month','A new wallpaper of the month is waiting in the VIP lounge.');loadVip();});
+$('#ve_go').onclick=()=>run(async()=>{const t=v('ve_t'),x=$('#ve_x').value.trim();if(!t||!x)return say('Add a title and the poem.');await addDoc(collection(db,'vipPoems'),{title:t,text:x,likes:0,created:serverTimestamp()});say('Exclusive poem published.');['ve_t','ve_x'].forEach(i=>$('#'+i).value='');await notifyVip('New VIP poem: '+t,'A new exclusive poem is waiting in the VIP lounge.');loadVip();});
+$('#vw_go').onclick=()=>run(async()=>{const t=v('vw_t'),f=$('#vw_f').files[0];if(!t||!f)return say('Add a title and a picture.');await addDoc(collection(db,'vipWalls'),{title:t,image:await wimg(f),likes:0,created:serverTimestamp()});say('Wallpaper published.');$('#vw_t').value='';$('#vw_f').value='';await notifyVip('New VIP wallpaper: '+t,'A new free wallpaper is waiting in the VIP lounge.');loadVip();});
+$('#vx_go').onclick=()=>run(async()=>{const x=$('#vx_x').value.trim(),fs=[...$('#vx_f').files].slice(0,4);if(!x&&!fs.length)return say('Write something or add a picture.');let imgs=await Promise.all(fs.map(f=>img(f,800,.7)));if(imgs.join('').length>900000)imgs=await Promise.all(fs.map(f=>img(f,600,.6)));await addDoc(collection(db,'vipPosts'),{text:x,images:imgs,likes:0,created:serverTimestamp()});say('VIP post published.');$('#vx_x').value='';$('#vx_f').value='';await notifyVip('New VIP post',(x||'A new picture post is waiting.').slice(0,200));loadVip();});
+async function loadCk(){try{const od=await all('checkoutOrders','created'),dt=x=>x&&x.toDate?x.toDate().toLocaleString():'';
+$('#k_ord').textContent=od.filter(x=>x.status==='pending'||x.status==='paypal').length;
+$('#lck').innerHTML=od.map(x=>'<div class="r"><span><b>'+esc(String(x.status||'').toUpperCase())+'</b> \u00b7 '+esc(x.name)+' \u00b7 '+esc(x.email)+' \u00b7 $'+Number(x.total||0).toFixed(2)+' \u00b7 '+dt(x.created)+'<br>'+(x.items||[]).map(i=>esc(i.title)).join(' + ')+(x.paypalOrderId?'<br>PayPal ID: '+esc(x.paypalOrderId):'')+(x.paypalStatus?'<br>PayPal says: '+esc(x.paypalStatus)+(x.paypalAmount?' $'+esc(x.paypalAmount):'')+(x.paypalAmount&&Math.abs(Number(x.paypalAmount)-Number(x.total))>0.01?' \u26a0 DOES NOT MATCH THE ORDER TOTAL':''):'')+(x.note?'<br>Note: '+esc(x.note):'')+'</span><button data-ks="paid" data-id="'+esc(x.id)+'">Mark paid</button><button data-ks="delivered" data-id="'+esc(x.id)+'">Mark delivered</button><button data-d="checkoutOrders/'+esc(x.id)+'">Delete</button></div>').join('')||'<p>No checkout orders yet.</p>';}catch(e){}}
+async function loadVip(){try{
+const [vm,rq,vp,vw,vc,vo]=await Promise.all([all('vips').catch(()=>[]),all('vipRequests').catch(()=>[]),all('vipPoems','created').catch(()=>[]),all('vipWalls','created').catch(()=>[]),all('vipComments','created').catch(()=>[]),all('vipPosts','created').catch(()=>[])]);
+window._vm=vm;$('#k_req').textContent=rq.filter(x=>x.type!=='cancel').length;$('#k_vcm').textContent=vc.length;$('#k_vun').textContent=vc.filter(x=>!x.isAuthor&&!vc.some(y=>y.isAuthor&&y.postId===x.postId&&((y.created&&y.created.seconds)||0)>=((x.created&&x.created.seconds)||0))).length;$('#k_vmem').textContent=vm.filter(x=>x.active&&x.expires&&x.expires.toDate()>new Date()).length;const dt=x=>x&&x.toDate?x.toDate().toLocaleDateString():'';
+const row=(col,x,t)=>'<div class="r"><span>'+t+'</span><button data-d="'+col+'/'+x+'">Delete</button></div>';
+$('#vrq').innerHTML=rq.map(x=>'<div class="r"><span>'+(x.type==='cancel'?'CANCEL':'JOIN')+' \u00b7 '+esc(x.name)+' \u00b7 '+esc(x.email)+' \u00b7 '+dt(x.created)+'</span>'+(x.type==='cancel'?'<button data-vc="'+esc(x.id)+'">Close membership</button>':'<button data-va="'+esc(x.id)+'" data-e="'+esc(x.email)+'" data-n="'+esc(x.name)+'">Activate 31 days</button>')+'<button data-d="vipRequests/'+esc(x.id)+'">Dismiss</button></div>').join('')||'<p>No requests.</p>';
+$('#vmb').innerHTML=vm.map(x=>'<div class="r"><span>'+esc(x.name)+' \u00b7 '+esc(x.email)+' \u00b7 until '+dt(x.expires)+'</span><button data-vx="'+esc(x.id)+'">+31 days</button><button data-d="vips/'+esc(x.id)+'">Remove</button></div>').join('')||'<p>No members yet.</p>';
+$('#vlp').innerHTML=vp.map(x=>row('vipPoems',x.id,esc(x.title)+' \u00b7 \u2665 '+(x.likes||0))).join('');
+$('#vlw').innerHTML=vw.map(x=>row('vipWalls',x.id,esc(x.title)+' \u00b7 \u2665 '+(x.likes||0))).join('');
+const lab=id=>{const c=(id||'').indexOf('-'),col=(id||'').slice(0,c),k=(id||'').slice(c+1),l=col==='vipPoems'?vp:col==='vipPosts'?vo:vw,q=l.find(y=>y.id===k);return (col==='vipPoems'?'Poem: ':col==='vipPosts'?'Post: ':'Wallpaper: ')+(q?(q.title||(q.text||'').slice(0,30)):k);};
+$('#vlx').innerHTML=vo.map(x=>row('vipPosts',x.id,esc((x.text||'(picture post)').slice(0,60))+' \u00b7 \u2665 '+(x.likes||0))).join('');
+$('#vlc').innerHTML=vc.map(x=>'<div class="r"><span>'+esc(lab(x.postId)+' \u00b7 '+(x.isAuthor?'\u2605 You':x.name)+': '+x.text)+'</span><button data-d="vipComments/'+esc(x.id)+'">Delete</button>'+(x.isAuthor?'':'<input id="vr'+esc(x.id)+'" placeholder="Reply to '+esc(x.name)+'"><button data-vr="'+esc(x.id)+'" data-pid="'+esc(x.postId)+'">Reply</button>')+'</div>').join('')||'<p>No comments yet.</p>';
+}catch(e){}}
+$('#csv').onclick=()=>{const t='name,email\n'+(window._s||[]).map(x=>'"'+(x.name||'').replace(/"/g,'""')+'",'+x.email).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='subscribers.csv';a.click();};
+</script></body></html>

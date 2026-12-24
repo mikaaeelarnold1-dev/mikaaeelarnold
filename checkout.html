@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Checkout — Mikaaeel Arnold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1214;--muted:#6d6469;--line:#e8e3de;--bg:#ffffff;--panel:#faf8f6;--accent:#8b1a2b;--accent-h:#6f1422;--accent-soft:#f7eaec;
+  --ok:#1d7a4b;--ok-soft:#e8f5ee;--err:#c0243b;--err-soft:#fdecef;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:10px;--shadow:0 1px 2px rgba(27,18,20,.05),0 8px 24px -8px rgba(27,18,20,.12);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0)}
+[hidden]{display:none!important}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:.01em;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05}
+h2{font-size:22px;line-height:1.2}
+p{margin:0 0 10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid rgba(139,26,43,.45);outline-offset:2px;border-radius:6px}
+/* ---------- header + steps ---------- */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--ink)}
+.brand b{font:600 20px var(--serif);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.brand small{font:500 9px var(--sans);letter-spacing:.3em;margin-top:5px;text-transform:uppercase;color:var(--accent)}
+.steps{display:none;list-style:none;margin:0;padding:0;gap:6px;align-items:center;font:500 13px var(--sans);color:var(--muted)}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps li+li::before{content:"";width:28px;height:1px;background:var(--line);margin-right:6px}
+.steps .n{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;background:#fff;transition:.25s}
+.steps li.on{color:var(--ink)}.steps li.on .n{border-color:var(--accent);color:var(--accent)}
+.steps li.ok .n{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(min-width:820px){.steps{display:flex}}
+.secure{display:flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--muted);text-decoration:none;white-space:nowrap}
+.secure svg{width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2}
+@media(max-width:520px){.secure span{display:none}.brand b{font-size:17px;letter-spacing:.1em}}
+/* ---------- layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 90px}
+.layout{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 400px;gap:48px}.col-sum{position:sticky;top:96px}}
+@media(max-width:899px){.col-sum{order:-1}}
+.crumbs{font:500 13px var(--sans);color:var(--muted);margin-bottom:10px}.crumbs a{color:var(--muted)}
+.lead{color:var(--muted);margin:8px 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.card+.card{margin-top:18px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-h .badge-n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 13px var(--sans);flex:none}
+/* ---------- fields ---------- */
+.field{position:relative;margin-bottom:14px}
+.field input,.field textarea{width:100%;font:400 16px var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:22px 14px 8px;transition:border-color .2s,box-shadow .2s;appearance:none}
+.field textarea{resize:vertical;min-height:84px}
+.field label{position:absolute;left:15px;top:15px;font:400 15px var(--sans);color:var(--muted);pointer-events:none;transition:.18s ease;transform-origin:left top}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(139,26,43,.12);outline:none}
+.field input:not(:placeholder-shown)+label,.field input:focus+label,.field textarea:not(:placeholder-shown)+label,.field textarea:focus+label{top:7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.field[data-bad="1"] input{border-color:var(--err);background:var(--err-soft)}
+.field .err{display:none;font:400 13px var(--sans);color:var(--err);margin-top:5px}
+.field[data-bad="1"] .err{display:block}
+.hint{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border-radius:8px;padding:10px 12px;font:400 13.5px/1.5 var(--sans);color:#5b1420;margin:0 0 14px}
+.hint svg{width:18px;height:18px;flex:none;stroke:var(--accent);fill:none;stroke-width:2;margin-top:1px}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 15px var(--sans);letter-spacing:.02em;border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:15px 24px;cursor:pointer;text-decoration:none;width:100%;transition:background .18s,transform .08s,box-shadow .18s;box-shadow:0 6px 16px -6px rgba(139,26,43,.55)}
+.btn:hover{background:var(--accent-h);border-color:var(--accent-h)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;flex:none}
+.btn.ghost{background:#fff;color:var(--accent);box-shadow:none}.btn.ghost:hover{background:var(--accent-soft)}
+.btn.auto{width:auto}
+.btn[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
+.btn .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.link{background:none;border:0;color:var(--muted);font:400 13px var(--sans);text-decoration:underline;cursor:pointer;padding:0}
+.msg{font:400 14px var(--sans);margin-top:12px;min-height:20px;color:var(--err)}
+.msg.ok{color:var(--ok)}
+/* ---------- order summary ---------- */
+.sum{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.sum-h{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);cursor:pointer;list-style:none}
+.sum-h::-webkit-details-marker{display:none}
+.sum-h h2{font-size:20px}
+.sum-h .tot{font:600 18px var(--sans)}
+.sum-h .chev{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;transition:transform .2s;margin-left:8px}
+details[open] .chev{transform:rotate(180deg)}
+@media(min-width:900px){.sum-h{cursor:default}.sum-h .chev{display:none}}
+.sum-b{padding:6px 20px 20px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.thumb{width:64px;height:76px;border-radius:6px;background:linear-gradient(145deg,#3a0e17,#1b1214);overflow:hidden;display:grid;place-items:center;color:#fff;font:600 24px var(--serif);position:relative;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.vip{background:linear-gradient(145deg,#f0cd72,#8a6a1c);color:#1b1205}
+.item b{display:block;font:500 15px/1.3 var(--sans)}
+.item small{display:block;font:400 12.5px/1.4 var(--sans);color:var(--muted);margin-top:3px}
+.pr{font:600 15px var(--sans);text-align:right;white-space:nowrap}
+.pr small{font-weight:400}
+.rm{background:none;border:0;padding:0;margin-top:6px;color:var(--muted);font:400 12.5px var(--sans);text-decoration:underline;cursor:pointer}
+.rm:hover{color:var(--err)}
+.row{display:flex;justify-content:space-between;padding:8px 0;font:400 14.5px var(--sans);color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;margin-top:6px;border-top:1px solid var(--line);font:600 22px var(--serif);color:var(--ink)}
+.total span:last-child{font:600 24px var(--sans)}
+.warn{display:flex;gap:10px;background:#fff6e8;border:1px solid #f3d9ad;border-radius:8px;padding:10px 12px;font:400 13.5px/1.5 var(--sans);color:#7a4a0a;margin:12px 0 0}
+.empty{text-align:center;padding:34px 10px}
+.empty svg{width:64px;height:64px;stroke:var(--line);fill:none;stroke-width:1.5;margin-bottom:10px}
+.shelf{margin-top:18px}
+.shelf h3{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.shelf .item{grid-template-columns:48px 1fr auto;padding:10px 0}
+.shelf .thumb{width:48px;height:58px;font-size:18px}
+.addb{background:#fff;border:1.5px solid var(--line);border-radius:6px;color:var(--ink);font:500 12.5px var(--sans);padding:7px 12px;cursor:pointer;transition:.15s}
+.addb:hover{border-color:var(--accent);color:var(--accent)}
+.trust{display:grid;gap:10px;margin-top:18px;font:400 13px var(--sans);color:var(--muted)}
+.trust div{display:flex;gap:10px;align-items:center}
+.trust svg{width:18px;height:18px;stroke:var(--ok);fill:none;stroke-width:2;flex:none}
+.recent{margin-top:18px}
+.recent .item{grid-template-columns:1fr auto;padding:10px 0}
+.pill{display:inline-block;font:500 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+/* ---------- pay tabs ---------- */
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:11px;font:500 13px var(--sans);cursor:pointer;color:var(--ink)}
+.tabs button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.method{display:flex;gap:12px;align-items:center;border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:14px;margin-bottom:14px}
+.method svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;flex:none}
+.method b{display:block;font:500 15px var(--sans)}.method small{font:400 13px var(--sans);color:var(--muted)}
+#ppbox{min-height:48px}
+/* ---------- success ---------- */
+.done{max-width:640px;margin:10px auto 0;text-align:center}
+.tick{width:84px;height:84px;margin:0 auto 14px}
+.tick circle{fill:var(--ok-soft);stroke:var(--ok);stroke-width:2;stroke-dasharray:250;stroke-dashoffset:250;animation:dr .7s .1s ease forwards}
+.tick path{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .5s .65s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.onum{display:inline-flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;font:500 14px var(--sans);margin:10px 0 22px}
+.onum button{background:#fff;border:1px solid var(--line);border-radius:999px;font:500 12px var(--sans);padding:4px 10px;cursor:pointer}
+.receipt{text-align:left;margin-top:8px}
+.receipt .item{grid-template-columns:1fr auto}
+.next{text-align:left;margin-top:18px}
+.next ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.next li{display:flex;gap:12px;font:400 14.5px/1.5 var(--sans);color:var(--ink)}
+.next li i{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:600 12px var(--sans);font-style:normal;flex:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;justify-content:center}
+.actions .btn{width:auto}
+/* ---------- sticky mobile bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0));display:flex;align-items:center;justify-content:space-between;gap:14px;transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar .t{font:600 20px var(--sans)}.bar small{display:block;font:400 12px var(--sans);color:var(--muted);margin-bottom:-2px}
+.bar .btn{width:auto;padding:12px 20px}
+@media(min-width:900px){.bar{display:none}}
+.foot{border-top:1px solid var(--line);padding:22px 20px;text-align:center;font:400 13px var(--sans);color:var(--muted)}
+.foot a{color:var(--muted);margin:0 10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick circle,.tick path{stroke-dashoffset:0}}
+@media print{.top,.bar,.foot,.actions,.onum button{display:none!important}body{padding:0}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html"><b>Mikaaeel Arnold</b><small>Checkout</small></a>
+  <ol class="steps" id="steps" aria-label="Checkout progress"><li class="on" data-s="1"><span class="n">1</span>Order</li><li data-s="2"><span class="n">2</span>Details</li><li data-s="3"><span class="n">3</span>Payment</li></ol>
+  <a class="secure" href="index.html" title="Back to the main site"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Secure checkout</span></a>
+</div></header>
+
+<main class="wrap" id="main">
+ <div id="view-cart">
+  <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Checkout</div>
+  <h1>Checkout</h1>
+  <p class="lead">Complete your order in a minute. Digital items are delivered to your email.</p>
+  <div class="layout">
+   <div class="col-main">
+    <section class="card" id="detailbox" aria-labelledby="h-details">
+     <div class="sec-h"><span class="badge-n">1</span><h2 id="h-details">Your details</h2></div>
+     <div class="field" data-f="nm"><input id="nm" name="name" autocomplete="name" placeholder=" " maxlength="80" required aria-describedby="e-nm"><label for="nm">Full name</label><div class="err" id="e-nm">Please enter your name.</div></div>
+     <div class="field" data-f="em"><input id="em" name="email" type="email" inputmode="email" autocomplete="email" placeholder=" " maxlength="120" required aria-describedby="e-em"><label for="em">Email address</label><div class="err" id="e-em">Please enter a valid email address.</div></div>
+     <div class="hint" id="vipnote" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>For VIP, use the same Gmail you will sign in with at the VIP site.</span></div>
+     <div class="field" data-f="nt"><textarea id="nt" placeholder=" " maxlength="300" rows="2"></textarea><label for="nt">Note (optional)</label></div>
+    </section>
+    <section class="card" id="paybox" aria-labelledby="h-pay">
+     <div class="sec-h"><span class="badge-n">2</span><h2 id="h-pay">Payment</h2></div>
+     <div id="payarea"></div>
+     <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </section>
+   </div>
+   <aside class="col-sum" aria-label="Order summary">
+    <details class="sum" id="sumd" open>
+     <summary class="sum-h"><h2>Order summary</h2><span style="display:flex;align-items:center"><span class="tot" id="sumtot"></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+     <div class="sum-b">
+      <div id="cartbox"></div>
+      <div class="shelf" id="shelf" hidden><h3>You might also like</h3><div id="shelfitems"></div></div>
+      <div class="trust"><div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Secure payment</div><div><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Digital items delivered by email</div><div><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg>Cancel VIP at any time</div></div>
+     </div>
+    </details>
+    <div class="card recent" id="recent" hidden><h2 style="font-size:18px">Your recent orders</h2><div id="recentitems"></div></div>
+   </aside>
+  </div>
+ </div>
+
+ <div id="view-done" hidden>
+  <div class="done">
+   <svg class="tick" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="39"/><path d="M26 43l11 11 21-23"/></svg>
+   <span class="pill ok" id="dstat"></span>
+   <h1 id="dtitle" style="margin-top:10px" tabindex="-1"></h1>
+   <p id="dtext" class="lead" style="margin-bottom:0"></p>
+   <div class="onum"><span id="dno"></span><button type="button" id="dcopy">Copy</button></div>
+   <div class="card" id="dpaycard" hidden style="text-align:left"><h2 style="font-size:19px">Complete your payment</h2><p class="lead" style="margin:6px 0 14px">Pay securely with PayPal using the button below. If you have already paid, you do not need to pay again.</p><div id="dpay"></div></div>
+   <div class="card receipt"><h2 style="font-size:19px;margin-bottom:6px">Receipt</h2><div id="ditems"></div><div class="total"><span>Total</span><span id="dtotal"></span></div></div>
+   <div class="card next"><h2 style="font-size:19px">What happens next</h2><ol id="dnext"></ol></div>
+   <div class="actions"><a class="btn auto" id="dvip" href="vip.html" hidden>Go to the VIP site</a><button class="btn ghost auto" type="button" id="dprint">Print receipt</button><a class="btn ghost auto" href="index.html">Back to the main site</a><button class="btn ghost auto" id="dmore" type="button">Order something else</button></div>
+  </div>
+ </div>
+</main>
+
+<div class="bar" id="bar"><div><small>Total today</small><div class="t" id="bartot"></div></div><a class="btn" href="#paybox" id="bargo">Continue to payment</a></div>
+<footer class="foot"><a href="index.html">Main site</a><a href="vip.html">VIP site</a><a href="index.html#privacy">Privacy</a><span>© 2026 Mikaaeel Arnold</span></footer>
+
+<script type="module">
+/* ============================================================
+   Checkout — state, rendering, orders and PayPal (when configured)
+   ============================================================ */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/'/g,'\u2019');
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'')||d;}catch(e){return d;}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let C=null;try{C=await import('./config.js');}catch(e){}
+const SHOP=(C&&C.SHOP)||{items:{},currency:'USD'},CAT=SHOP.items||{},CUR=SHOP.currency||'USD';
+const IMG={'lamented-roses':'shop-lamented.jpg','echoes-preorder':'shop-echoes.jpg','bundle':'shop-bundle.jpg','vip-monthly':''};
+const KIND={book:'Digital book \u00b7 delivered to your email',preorder:'Pre-order \u00b7 delivered on release',bundle:'3 poems + custom wallpaper \u00b7 by email',subscription:'Billed monthly \u00b7 cancel any time'};
+const fmt=p=>'$'+Number(p).toFixed(2);
+const state={cart:store.get('ma_cart',[]).filter(id=>CAT[id]),group:'once',busy:false};
+{const q=new URLSearchParams(location.search).get('add');if(q&&CAT[q]&&!state.cart.includes(q)){state.cart.push(q);store.set('ma_cart',state.cart);}if(q)history.replaceState(null,'',location.pathname);}
+const items=()=>state.cart.map(id=>({id,...CAT[id]}));
+const priced=l=>l.every(i=>i.price!=null),sum=l=>Math.round(l.reduce((n,i)=>n+(i.price||0),0)*100)/100;
+const save=()=>store.set('ma_cart',state.cart);
+const thumb=i=>{const src=i.image||IMG[i.id];return '<div class="thumb'+(i.kind==='subscription'?' vip':'')+'">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<span aria-hidden="true">'+(i.kind==='subscription'?'\u2655':esc((i.title||'?')[0]))+'</span></div>';};
+// ---------- form (persisted for the session, validated inline)
+const F_={nm:$('#nm'),em:$('#em'),nt:$('#nt')};
+try{const d=JSON.parse(sessionStorage.getItem('ma_form')||'{}');for(const k in F_)if(d[k])F_[k].value=d[k];}catch(e){}
+const persist=()=>{try{sessionStorage.setItem('ma_form',JSON.stringify({nm:F_.nm.value,em:F_.em.value,nt:F_.nt.value}));}catch(e){}};
+const okName=()=>F_.nm.value.trim().length>=2,okMail=()=>/^\S+@\S+\.\S{2,}$/.test(F_.em.value.trim());
+function flag(k,bad){const f=$('[data-f="'+k+'"]');f.dataset.bad=bad?'1':'0';F_[k].setAttribute('aria-invalid',bad?'true':'false');}
+F_.nm.addEventListener('blur',()=>flag('nm',F_.nm.value&&!okName()));F_.em.addEventListener('blur',()=>flag('em',F_.em.value&&!okMail()));
+for(const k in F_)F_[k].addEventListener('input',()=>{persist();if(k==='nm')flag('nm',false);if(k==='em')flag('em',false);steps();});
+function valid(){const a=okName(),b=okMail();flag('nm',!a);flag('em',!b);if(!a||!b){(a?F_.em:F_.nm).focus();$('#msg').className='msg';$('#msg').textContent='Please check your details above.';return false;}$('#msg').textContent='';return true;}
+// ---------- rendering
+function steps(){const has=state.cart.length>0,det=okName()&&okMail();$$('#steps li').forEach(li=>{const n=+li.dataset.s,done=(n===1&&has)||(n===2&&det),cur=(!has&&n===1)||(has&&!det&&n===2)||(has&&det&&n===3);li.className=done&&!cur?'ok':cur?'on':'';});}
+function render(){
+ const L=items(),tot=sum(L),isP=priced(L);
+ $('#cartbox').innerHTML=L.length?L.map(i=>'<div class="item">'+thumb(i)+'<div><b>'+esc(i.title)+'</b><small>'+esc(KIND[i.kind]||'')+'</small><button class="rm" data-rm="'+esc(i.id)+'" type="button">Remove</button></div><div class="pr">'+(i.price==null?'<small>Price soon</small>':fmt(i.price))+(i.kind==='subscription'?'<small style="display:block">per month</small>':'')+'</div></div>').join('')+'<div class="row"><span>Subtotal</span><span>'+(isP?fmt(tot):'\u2014')+'</span></div><div class="total"><span>Total today</span><span>'+(isP?fmt(tot):'\u2014')+'</span></div>'+(isP?'':'<div class="warn">An item in your order has no price yet, so it cannot be bought right now. Please check back soon or contact me.</div>'):'<div class="empty"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><p><b>Your order is empty</b></p><p style="color:var(--muted)">Add a book, the bundle or VIP to get started.</p><a class="btn auto" href="index.html#books">Shop the bookstore</a></div>';
+ $$('#cartbox [data-rm]').forEach(b=>b.onclick=()=>{state.cart=state.cart.filter(x=>x!==b.dataset.rm);save();render();});
+ const rest=Object.keys(CAT).filter(id=>!state.cart.includes(id));
+ $('#shelf').hidden=!rest.length;$('#shelfitems').innerHTML=rest.map(id=>{const i={id,...CAT[id]};return '<div class="item">'+thumb(i)+'<div><b>'+esc(i.title)+'</b><small>'+(i.price==null?'Price coming soon':fmt(i.price)+(i.kind==='subscription'?' / month':''))+'</small></div><button class="addb" data-add="'+esc(id)+'" type="button">Add</button></div>';}).join('');
+ $$('#shelfitems [data-add]').forEach(b=>b.onclick=()=>{state.cart.push(b.dataset.add);save();render();});
+ $('#vipnote').hidden=!L.some(i=>i.kind==='subscription');
+ $('#sumtot').textContent=L.length&&isP?fmt(tot):'';$('#bartot').textContent=L.length&&isP?fmt(tot):'\u2014';
+ const rc=store.get('ma_orders',[]);$('#recent').hidden=!rc.length;
+ $('#recentitems').innerHTML=rc.slice().reverse().slice(0,5).map(o=>'<div class="item"><div><b>Order #'+esc(o.no)+'</b><small>'+esc(o.items)+'</small><small>'+esc(o.date)+'</small></div><div class="pr">'+fmt(o.total)+'<small style="display:block"><span class="pill'+(/Paid/.test(o.status)?' ok':'')+'">'+esc(o.status)+'</span></small></div></div>').join('');
+ steps();drawPay();
+}
+// ---------- orders
+const live=C&&C.CFG&&!String(C.CFG.apiKey).startsWith('PASTE');
+let db=null,FS=null;
+if(live){const [A,F]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')]);FS=F;db=F.getFirestore(A.initializeApp(C.CFG));}
+async function finalize(list,status,ppId,extra){
+ const total=sum(list),name=F_.nm.value.trim(),email=F_.em.value.trim().toLowerCase();
+ const d={name,email,items:list.map(i=>({id:i.id,title:i.title,price:i.price,kind:i.kind})),total,status,created:FS.serverTimestamp()};
+ const note=F_.nt.value.trim();if(note)d.note=note;if(ppId)d.paypalOrderId=ppId;if(extra)Object.assign(d,extra);
+ const ref=await FS.addDoc(FS.collection(db,'checkoutOrders'),d),no=ref.id.slice(0,6).toUpperCase(),ids=list.map(i=>i.id);
+ state.cart=state.cart.filter(id=>!ids.includes(id));save();
+ const rc=store.get('ma_orders',[]);rc.push({no,items:list.map(i=>i.title).join(' + '),total,status:status==='paypal'?'Paid \u00b7 verifying':(list.some(i=>i.hosted)?'Awaiting PayPal payment':'Awaiting payment link'),date:new Date().toLocaleDateString()});store.set('ma_orders',rc);
+ done(no,list,total,status,name,email);
+}
+function done(no,list,total,status,name,email){
+ $('#view-cart').hidden=true;$('#view-done').hidden=false;$('#bar').hidden=true;window.scrollTo({top:0});
+ $('#dstat').textContent=status==='paypal'?'Payment received':'Order received';
+ $('#dtitle').textContent='Thank you, '+name.split(' ')[0]+'.';$('#dtitle').focus({preventScroll:true});
+ $('#dtext').textContent='I have received your order and will be in touch at '+email+'.';
+ $('#dno').textContent='Order #'+no;
+ $('#ditems').innerHTML=list.map(i=>'<div class="item">'+'<div><b>'+esc(i.title)+'</b><small>'+esc(KIND[i.kind]||'')+'</small></div><div class="pr">'+fmt(i.price)+'</div></div>').join('');
+ $('#dtotal').textContent=fmt(total);
+ const vip=list.some(i=>i.kind==='subscription'),hs=list.filter(i=>i.hosted),others=list.filter(i=>!i.hosted);
+ const steps=[];
+ if(status==='paypal')steps.push('Your PayPal payment is being verified. This usually takes a few hours.');
+ else{if(hs.length)steps.push('Complete your payment with the PayPal button on this page. If you have already paid, there is no need to pay again.');if(others.length)steps.push('I will email a secure payment link to '+email+(hs.length?' for the other items':'')+'.');}
+ steps.push('Once payment is confirmed, your digital items are sent to '+email+'.');
+ if(vip)steps.push('For VIP: open the VIP site, sign in with Google using this email and tap \u201cI have paid, activate me\u201d.');
+ $('#dnext').innerHTML=steps.map((t,n)=>'<li><i>'+(n+1)+'</i><span>'+esc(t)+'</span></li>').join('');
+ $('#dvip').hidden=!vip;
+ const pc=$('#dpaycard');pc.hidden=!(hs.length&&status!=='paypal');
+ if(!pc.hidden){$('#dpay').innerHTML=hs.map(i=>'<div style="margin-bottom:16px"><b>'+esc(i.title)+' \u00b7 '+fmt(i.price)+(i.kind==='subscription'?' / month':'')+'</b><div id="ph-'+esc(i.id)+'" style="margin-top:10px;min-height:48px"></div></div>').join('');
+  hs.forEach(i=>ppHosted(i,'#ph-'+i.id).catch(()=>{$('#ph-'+i.id).innerHTML='<p style="color:var(--muted)">Could not load PayPal. Please refresh this page, or email me and I will send you a payment link.</p>';}));}
+}
+$('#dmore').onclick=()=>{$('#view-done').hidden=true;$('#view-cart').hidden=false;$('#bar').hidden=false;render();window.scrollTo({top:0});};
+$('#dprint').onclick=()=>window.print();
+$('#dcopy').onclick=async e=>{try{await navigator.clipboard.writeText($('#dno').textContent.replace('Order #',''));e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1500);}catch(x){}};
+// ---------- payment area
+const ppLoad=(ns,sub)=>new Promise((res,rej)=>{if(window[ns])return res();const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(SHOP.paypalClientId)+'&currency='+CUR+'&components=buttons'+(sub?'&vault=true&intent=subscription':'&enable-funding=card');s.setAttribute('data-namespace',ns);s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+const ppHosted=(i,sel)=>new Promise((res,rej)=>{const ns='pph'+i.id.replace(/\W/g,''),go=()=>{try{Promise.resolve(window[ns].HostedButtons({hostedButtonId:i.hosted.buttonId}).render(sel)).then(res,rej);}catch(e){rej(e);}};if(window[ns])return go();const sc=document.createElement('script');sc.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(i.hosted.clientId)+'&components=hosted-buttons&disable-funding=venmo&currency='+CUR;sc.setAttribute('data-namespace',ns);sc.onload=go;sc.onerror=rej;document.head.appendChild(sc);});
+function drawPay(){
+ const L=items(),a=$('#payarea');
+ if(!L.length){a.innerHTML='<p style="color:var(--muted)">Add something to your order to continue.</p>';return;}
+ if(!live){a.innerHTML='<p style="color:var(--muted)">Checkout opens when the website is fully connected.</p>';return;}
+ if(!priced(L)){a.innerHTML='<p style="color:var(--muted)">Payment is unavailable until every item has a price.</p>';return;}
+ const lock='<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+ const hosted=L.filter(i=>i.hosted),rest=L.filter(i=>!i.hosted),once=rest.filter(i=>i.kind!=='subscription'),sub=rest.filter(i=>i.kind==='subscription'),sdk=!!SHOP.paypalClientId;
+ const gs=[];if(sdk){if(once.length)gs.push('once');if(sub.length)gs.push('sub');}if(hosted.length&&sdk)gs.push('hosted');
+ if(gs.length&&!gs.includes(state.group))state.group=gs[0];
+ const lbl={once:'Items \u00b7 '+fmt(sum(once)),sub:'VIP \u00b7 '+fmt(sum(sub))+'/mo',hosted:(hosted.length&&hosted.every(i=>i.kind==='subscription')?'VIP':'PayPal items')+' \u00b7 '+fmt(sum(hosted))};
+ const tabs=gs.length>1?'<div class="hint"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Some items are paid separately. Pay for one part, then the other.</span></div><div class="tabs">'+gs.map(g=>'<button type="button" data-g="'+g+'" class="'+(state.group===g?'on':'')+'">'+lbl[g]+'</button>').join('')+'</div>':'';
+ const bindTabs=()=>$$('#payarea [data-g]').forEach(b=>b.onclick=()=>{state.group=b.dataset.g;drawPay();});
+ const place=(list,intro)=>{
+  const label=list.some(i=>i.hosted)?'Place order & continue to PayPal':'Place order';
+  a.innerHTML=tabs+'<div class="method"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><b>'+(list.some(i=>i.hosted)?'Pay securely with PayPal':'Pay with a secure payment link')+'</b><small>'+intro+'</small></div></div><button class="btn" id="place" type="button">'+lock+'<span>'+label+' \u00b7 '+fmt(sum(list))+'</span></button>';
+  bindTabs();
+  $('#place').onclick=async()=>{if(state.busy||!valid())return;state.busy=true;const b=$('#place');b.disabled=true;b.innerHTML='<span class="spin"></span><span>Placing order\u2026</span>';try{await finalize(list,'pending');}catch(e){$('#msg').className='msg';$('#msg').textContent='Something went wrong. Please try again.';b.disabled=false;b.innerHTML=lock+'<span>'+label+' \u00b7 '+fmt(sum(list))+'</span>';}state.busy=false;};};
+ if(!sdk){place(L,hosted.length?(rest.length?'Your order is saved first. Then pay with PayPal here; I will email a payment link for the other items.':'Your order is saved first. Then you pay with PayPal on the next screen.'):'Place your order and I will email you a payment link.');return;}
+ if(state.group==='hosted'){place(hosted,'Your order is saved first. Then you pay with PayPal on the next screen.');return;}
+ const list=state.group==='sub'?sub:once;
+ a.innerHTML=tabs+'<div id="ppbox"></div>';bindTabs();
+ const ns=state.group==='sub'?'pps':'ppo';
+ ppLoad(ns,state.group==='sub').then(()=>{
+  const say=t=>{$('#msg').className='msg';$('#msg').textContent=t;};
+  const cfg={style:{shape:'rect',layout:'vertical',color:'gold',label:'paypal'},
+   onClick:(d,ac)=>valid()?ac.resolve():ac.reject(),
+   onCancel:()=>say('Payment cancelled. Your order has not been placed.'),
+   onError:()=>say('PayPal had a problem. Please try again.')};
+  if(state.group==='sub'){
+   cfg.createSubscription=(d,ac)=>ac.subscription.create({plan_id:SHOP.paypalVipPlanId});
+   cfg.onApprove=async d=>{try{await finalize(list,'paypal',d.subscriptionID,{paypalStatus:'SUBSCRIBED'});}catch(e){say('Your subscription went through, but I could not save the order. Please contact me with this ID: '+d.subscriptionID);}};
+  }else{
+   const tot=sum(list).toFixed(2);
+   cfg.createOrder=(d,ac)=>ac.order.create({purchase_units:[{description:'Mikaaeel Arnold order',amount:{value:tot,currency_code:CUR,breakdown:{item_total:{value:tot,currency_code:CUR}}},items:list.map(i=>({name:String(i.title).slice(0,120),unit_amount:{value:Number(i.price).toFixed(2),currency_code:CUR},quantity:'1',category:'DIGITAL_GOODS'}))}],application_context:{shipping_preference:'NO_SHIPPING'}});
+   cfg.onApprove=async(d,ac)=>{let o;try{o=await ac.order.capture();}catch(e){if(/INSTRUMENT_DECLINED/.test(String(e&&(e.message||e))))return ac.restart();say('Your payment could not be completed. Please try again or contact me.');return;}
+    const err=o&&o.details&&o.details[0];if(err&&err.issue==='INSTRUMENT_DECLINED')return ac.restart();if(err){say('Your payment could not be completed: '+(err.description||err.issue));return;}
+    const cap=((((o.purchase_units||[])[0]||{}).payments||{}).captures||[])[0]||{};
+    try{await finalize(list,'paypal',o.id,{paypalStatus:String(cap.status||o.status||''),paypalAmount:String((cap.amount&&cap.amount.value)||'')});}catch(e){say('Your payment went through, but I could not save the order. Please contact me with this PayPal ID: '+o.id);}};
+  }
+  window[ns].Buttons(cfg).render('#ppbox');}).catch(()=>{$('#ppbox').innerHTML='<p style="color:var(--muted)">Could not load PayPal. Please refresh and try again.</p>';});
+}
+
+// ---------- responsive summary + sticky pay bar
+const mq=matchMedia('(min-width:900px)');const sumd=$('#sumd');
+const sync=()=>{if(mq.matches)sumd.open=true;};sumd.addEventListener('toggle',()=>{if(!mq.matches)sumd.dataset.touched='1';});mq.addEventListener('change',sync);sync();
+sumd.querySelector('summary').addEventListener('click',e=>{if(mq.matches)e.preventDefault();});
+if('IntersectionObserver' in window){const bar=$('#bar'),pb=$('#paybox');new IntersectionObserver(es=>{const vis=es[0].isIntersecting;bar.classList.toggle('show',!vis&&state.cart.length>0&&!mq.matches&&!$('#view-cart').hidden);},{threshold:.15}).observe(pb);}
+render();
+</script>
+</body>
+</html>

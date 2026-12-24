@@ -1,0 +1,137 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'mikaaeelarnold1@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isVip() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/vips/$(request.auth.uid))
+        && get(/databases/$(database)/documents/vips/$(request.auth.uid)).data.active == true
+        && get(/databases/$(database)/documents/vips/$(request.auth.uid)).data.expires > request.time;
+    }
+    function likeOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes >= 0
+        && (request.resource.data.likes == resource.data.likes + 1
+            || request.resource.data.likes == resource.data.likes - 1);
+    }
+    match /books/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /poems/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || likeOnly();
+    }
+    match /posts/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || likeOnly();
+    }
+    match /comments/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.text is string
+        && request.resource.data.text.size() <= 300
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && (request.resource.data.isAuthor != true || isAdmin());
+      allow delete: if isAdmin();
+    }
+    match /upcoming/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /orders/{id} {
+      allow create: if request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.item is string
+        && request.resource.data.item.size() <= 200
+        && request.resource.data.type in ['preorder', 'bundle'];
+      allow read, delete: if isAdmin();
+    }
+    match /reviews/{id} {
+      allow read: if resource.data.approved == true || isAdmin();
+      allow create: if request.resource.data.approved == false
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.text is string && request.resource.data.text.size() >= 5
+        && request.resource.data.text.size() <= 400;
+      allow update, delete: if isAdmin();
+    }
+    match /unsubscribes/{id} {
+      allow create: if request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.token is string
+        && request.resource.data.token.size() <= 64;
+      allow read, delete: if isAdmin();
+    }
+    match /stats/{id} {
+      allow read: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['visits', 'opens'])
+        && request.resource.data.get('visits', 0) <= 1
+        && request.resource.data.get('opens', 0) <= 1;
+      allow update: if request.resource.data.keys().hasOnly(['visits', 'opens'])
+        && request.resource.data.get('visits', 0) - resource.data.get('visits', 0) <= 1
+        && request.resource.data.get('visits', 0) - resource.data.get('visits', 0) >= 0
+        && request.resource.data.get('opens', 0) - resource.data.get('opens', 0) <= 1
+        && request.resource.data.get('opens', 0) - resource.data.get('opens', 0) >= 0;
+    }
+    match /vips/{uid} {
+      allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /vipRequests/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['type', 'email', 'name', 'created'])
+        && request.resource.data.type in ['join', 'cancel'];
+      allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+      allow delete: if isAdmin();
+    }
+    match /vipContent/{id} {
+      allow read: if isVip() || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /vipPoems/{id} {
+      allow read: if isVip() || isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isVip() && likeOnly());
+    }
+    match /vipWalls/{id} {
+      allow read: if isVip() || isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isVip() && likeOnly());
+    }
+    match /vipPosts/{id} {
+      allow read: if isVip() || isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isVip() && likeOnly());
+    }
+    match /vipComments/{id} {
+      allow read: if isVip() || isAdmin();
+      allow create: if isAdmin() || (isVip()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.isAuthor == false
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.text is string && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 300);
+      allow delete: if isAdmin();
+    }
+    match /checkoutOrders/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'items', 'total', 'status', 'created', 'paypalOrderId', 'paypalStatus', 'paypalAmount', 'note'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120
+        && request.resource.data.items is list && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 10
+        && request.resource.data.total is number && request.resource.data.total >= 0 && request.resource.data.total <= 500
+        && request.resource.data.status in ['pending', 'paypal'];
+      allow read, update, delete: if isAdmin();
+    }
+    match /subscribers/{id} {
+      allow create: if request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120;
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin();
+    }
+  }
+}
